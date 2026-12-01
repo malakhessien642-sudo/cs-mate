@@ -1,8 +1,8 @@
 window.CSM_FIREBASE = {
-  apiKey: "AIzaSyDG1zxKsUaWwuO7A6KBonwMkqWZ_6-Ruic",
-  authDomain: "grand-egyptian-museum-6b80f.firebaseapp.com",
-  projectId: "grand-egyptian-museum-6b80f",
-  storageBucket: "grand-egyptian-museum-6b80f.firebasestorage.app",
-  messagingSenderId: "795874268384",
-  appId: "1:795874268384:web:2632b8894799af57702c85"
+  apiKey: "AIzaSyD_ZzeHTpPd8IHj2wWi2IUxrSh1_pVyxBA",
+  authDomain: "cs-mate-queen.firebaseapp.com",
+  projectId: "cs-mate-queen",
+  storageBucket: "cs-mate-queen.firebasestorage.app",
+  messagingSenderId: "19034163078",
+  appId: "1:19034163078:web:050b9e6a16e4a2941d4e07"
 };
