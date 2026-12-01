@@ -1,0 +1,349 @@
+# -*- coding: utf-8 -*-
+# Expanded content for PHP lessons 1-4
+UPDATES = [
+{
+  "explanation": {
+    "ar": "PHP لغة الخوادم الأشهر على الويب: ووردبريس ومعظم المواقع تعمل بها، وظيفتها توليد صفحات HTML ديناميكيًا على الخادم قبل وصولها للمتصفح. كود PHP يعيش داخل وسم خاص <?php ... ?> يمكن تضمينه وسط HTML: ما داخل الوسم ينفذه الخادم ويستبدله بناتجه، وما خارجه يصل للمتصفح كما هو. أمر الإخراج الأول echo يطبع نصًا أو HTML، وطباعتها تبني الصفحة سطرًا سطرًا. القواعد الصارمة: كل متغير يبدأ بعلامة $، وكل جملة تنتهي بفاصلة منقوطة. وللطباعة print بديل مشابه لـ echo، وvar_dump للفحص التفصيلي أثناء التطوير. ولتشغيل PHP محليًا تحتاج خادمًا: XAMPP الأسهل للمبتدئين، أو أمر php -S localhost:8000 المدمج لفتح خادم تطوير فوري. ملفاتك بامتداد .php وتفتح عبر الخادم (localhost) لا بنقرة مزدوجة.",
+    "en": "PHP is the web's most famous server language: WordPress and most websites run on it, its job being generating HTML pages dynamically on the server before they reach the browser. PHP code lives inside a special tag <?php ... ?> that can be embedded amid HTML: whatever is inside the tag is executed by the server and replaced with its output, and whatever is outside reaches the browser as is. The first output command, echo, prints text or HTML, and printing builds the page line by line. The strict rules: every variable starts with a $ sign, and every statement ends with a semicolon. print is a similar alternative to echo, and var_dump serves detailed inspection during development. Running PHP locally needs a server: XAMPP is the easiest for beginners, or the built-in command php -S localhost:8000 opens an instant development server. Your files carry the .php extension and open through the server (localhost), not by double-clicking."
+  },
+  "code": """<!DOCTYPE html>
+<html lang=\"ar\">
+<head><title>أول صفحة PHP</title></head>
+<body>
+  <h1>موقعي الأول</h1>
+
+  <?php
+  // تعليق: هذا الكود ينفذ على الخادم
+  echo \"<p>أهلًا من PHP!</p>\";
+
+  $name = \"ملك\";
+  $year = 2026;
+  echo \"<p>مرحبًا $name، نحن في سنة $year</p>\";
+
+  // echo تطبع HTML كاملًا
+  echo \"<ul>\";
+  echo \"<li>العنصر الأول</li>\";
+  echo \"<li>العنصر الثاني</li>\";
+  echo \"</ul>\";
+
+  // حسابات داخل الطباعة
+  $price = 100;
+  $tax = $price * 0.14;
+  echo \"<p>السعر مع الضريبة: \" . ($price + $tax) . \" جنيه</p>\";
+
+  // فحص متغير أثناء التطوير
+  var_dump($price);
+  ?>
+
+  <p>هذا HTML ثابت خارج PHP.</p>
+</body>
+</html>""",
+  "codeExplanation": {
+    "ar": [
+      "<?php يفتح وضع PHP و?> يغلقه؛ بينهما كود خادم لا يراه الزائر أبدًا.",
+      "echo يطبع أي شيء بما فيه وسوم HTML فيبني الصفحة برمجيًا.",
+      "$name و$year متغيرات: علامة $ إجبارية في كل استخدام.",
+      "داخل علامتي الاقتباس المزدوجتين تُستبدل المتغيرات بقيمها تلقائيًا (interpolation).",
+      "النقطة . عامل اللصق في PHP (بعكس + في باقي اللغات) لتجميع النصوص والقيم.",
+      "var_dump تطبع نوع المتغير وقيمته: عدسة مكبرة للتصحيح.",
+      "الزائر يرى فقط HTML الناتج؛ كود PHP نفسه سر الخادم."
+    ],
+    "en": [
+      "<?php opens PHP mode and ?> closes it; between them is server code visitors never see.",
+      "echo prints anything including HTML tags, building the page programmatically.",
+      "$name and $year are variables: the $ sign is mandatory at every use.",
+      "Inside double quotes, variables are automatically replaced with their values (interpolation).",
+      "The dot . is PHP's concatenation operator (unlike + in other languages) for joining text and values.",
+      "var_dump prints a variable's type and value: a debugging magnifier.",
+      "Visitors see only the resulting HTML; the PHP code itself is the server's secret."
+    ]
+  },
+  "commonMistakes": {
+    "ar": [
+      "نسيان $ قبل المتغير فيرمي PHP خطأ تحليل.",
+      "فتح الملف بنقرة مزدوجة فيظهر الكود خامًا؛ يجب فتحه عبر الخادم.",
+      "استخدام + للصق النصوص فيحاول PHP جمعها كأرقام.",
+      "نسيان الفاصلة المنقوطة في نهاية الجملة: أشهر أخطاء PHP.",
+      "علامات اقتباس مفردة وتوقع استبدال المتغيرات؛ الاستبدال يعمل فقط بالمزدوجة."
+    ],
+    "en": [
+      "Forgetting $ before a variable, throwing a PHP parse error.",
+      "Opening the file by double-clicking, showing raw code; it must open through the server.",
+      "Using + to glue text, so PHP tries adding them as numbers.",
+      "Forgetting the semicolon at a statement's end: PHP's most famous error.",
+      "Single quotes while expecting variable substitution; substitution works only in double quotes."
+    ]
+  },
+  "exercise": {
+    "ar": "أنشئ ملف index.php: صفحة HTML كاملة الهيكل، وداخلها كتلة PHP تعرّف متغيرات اسمك وسنك وهوايتك وتطبعها في فقرات منسقة، ثم جدول HTML صغير تولده حلقة echo بثلاثة صفوف. شغّل خادم php -S localhost:8000 وافتح الصفحة من المتصفح وتأكد أن عرض المصدر لا يظهر أي كود PHP.",
+    "en": "Create an index.php file: a fully structured HTML page with a PHP block defining your name, age, and hobby variables, printing them in formatted paragraphs, then a small HTML table generated by an echo loop with three rows. Run the php -S localhost:8000 server, open the page in the browser, and confirm view-source shows no PHP code."
+  },
+  "summary": {
+    "ar": "PHP تنفذ على الخادم داخل <?php ?> وتولد HTML، وecho يطبع، والمتغيرات بـ $ والجمل بفاصلة منقوطة، والنقطة للصق النصوص. شغّلها عبر خادم محلي لا بفتح الملف مباشرة.",
+    "en": "PHP runs on the server inside <?php ?> and generates HTML; echo prints, variables take $ and statements semicolons, and the dot glues text. Run it through a local server, never by opening the file directly."
+  }
+},
+{
+  "explanation": {
+    "ar": "المتغيرات في PHP مرنة: تبدأ كلها بـ $ ولا تحتاج إعلان نوع مسبق، والنوع يتحدد بالقيمة ويمكن أن يتغير (كتابة ديناميكية). الأنواع الأساسية: int للصحيحة وfloat للعشرية وstring للنصوص وbool للمنطقية وarray للمصفوفات وnull للفراغ. النصوص بعلامتي اقتباس مزدوجتين تستبدل المتغيرات بقيمها، وبالمفردتين تبقى حرفية. وعامل اللصق هو النقطة . مع اختصار .= للإلحاق. الثوابت تعرف بـ define أو const بلا $ وبأحرف كبيرة تقليديًا: const SITE_NAME = \"مدونتي\". وللتحويل بين الأنواع صبّ صريح: (int) و(float) و(string)، وفحص النوع بـ gettype() أو دوال is_int وis_string. ودوال نصية جاهزة كثيرة: strlen للطول وstrtoupper للتكبير وstr_replace للاستبدال وexplode للتقسيم.",
+    "en": "PHP variables are flexible: all start with $, need no prior type declaration, and the type follows the value and may change (dynamic typing). The basic types: int for integers, float for decimals, string for text, bool for logic, array for arrays, and null for emptiness. Text in double quotes substitutes variables with their values; in single quotes it stays literal. The concatenation operator is the dot ., with .= for appending. Constants are defined with define or const, taking no $ and capitals by convention: const SITE_NAME = \"my blog\". Type conversion uses explicit casting: (int), (float), (string), with type checking via gettype() or the is_int and is_string functions. Many ready string functions exist: strlen for length, strtoupper for capitalization, str_replace for substitution, and explode for splitting."
+  },
+  "code": """<?php
+// الأنواع الأساسية
+$age = 19;                    // int
+$gpa = 3.85;                  // float
+$name = \"ملك\";               // string
+$isStudent = true;            // bool
+$nothing = null;              // null
+
+// اللصق والاستبدال
+$first = \"ملك\";
+$last = \"حسين\";
+$full = $first . \" \" . $last;
+echo \"الاسم الكامل: $full\";        // استبدال بالمزدوجة
+echo 'الاسم: $full';               // حرفي بالمفردة!
+
+// الإلحاق
+$bio = \"طالبة\";
+$bio .= \" علوم حاسب\";             // مثل +=
+$bio .= \" في السنة الثانية\";
+
+// ثوابت
+const MAX_GRADE = 100;
+define(\"SITE_NAME\", \"منصتي التعليمية\");
+echo SITE_NAME;
+
+// فحص وتحويل الأنواع
+$input = \"42\";
+$number = (int) $input;      // نص إلى رقم
+var_dump(gettype($number));  // int
+
+// دوال نصية
+$text = \"أتعلم PHP بمتعة\";
+echo strlen($text);
+echo str_replace(\"بمتعة\", \"بشغف\", $text);
+$parts = explode(\" \", $text);   // مصفوفة كلمات
+?>""",
+  "codeExplanation": {
+    "ar": [
+      "$age = 19 يكفي: لا int ولا إعلان مسبق، والنوع يستنتج من القيمة.",
+      "المزدوجة تفسر المتغيرات والمفردة تحفظ النص حرفيًا: فرق جوهري.",
+      ".= تلحق بالنص الموجود كما تفعل += مع الأرقام.",
+      "const وdefine تثبتان قيمة لا تتغير، وتستدعى بلا $.",
+      "(int) $input صبّ صريح يحول \"42\" النصية لرقم حقيقي قابل للحساب.",
+      "strlen تقيس الطول بالبايتات: النصوص العربية تعد أطول مما تراه العين.",
+      "explode عكس اللصق: تقطع النص لمصفوفة عند الفاصل."
+    ],
+    "en": [
+      "$age = 19 suffices: no int and no prior declaration, the type inferred from the value.",
+      "Double quotes interpret variables and single quotes keep text literal: a core difference.",
+      ".= appends to existing text as += does with numbers.",
+      "const and define fix an unchangeable value, called without $.",
+      "(int) $input is explicit casting, turning the text \"42\" into a real computable number.",
+      "strlen measures length in bytes: Arabic text counts longer than the eye sees.",
+      "explode is concatenation's opposite: it cuts text into an array at the separator."
+    ]
+  },
+  "commonMistakes": {
+    "ar": [
+      "الخلط بين المفردة والمزدوجة فيخرج اسم المتغير حرفيًا في الصفحة.",
+      "نسيان $ عند استدعاء ثابت ظنًا أنه متغير أو العكس.",
+      "الاعتماد على التحويل التلقائي في حسابات حساسة؛ صبّ صراحة.",
+      "توقع أن strlen تقيس الأحرف العربية بعددها الصحيح؛ استخدم mb_strlen.",
+      "تعديل نوع متغير بقيمة جديدة ثم دهشة من سلوك كود قديم يفترض النوع القديم."
+    ],
+    "en": [
+      "Mixing up single and double quotes, so the variable name appears literally on the page.",
+      "Forgetting $ when calling a constant, thinking it a variable, or vice versa.",
+      "Relying on automatic conversion in sensitive calculations; cast explicitly.",
+      "Expecting strlen to count Arabic characters correctly; use mb_strlen.",
+      "Changing a variable's type with a new value, then wondering at old code assuming the old type."
+    ]
+  },
+  "exercise": {
+    "ar": "أنشئ صفحة منتج: متغيرات للاسم والسعر والكمية وهل هو متوفر. اطبع بطاقة HTML بعنوان المنتج (بالاستبدال المزدوج)، والسعر الإجمالي (السعر × الكمية)، وشارة \"متوفر\" أو \"نفد\" باللصق. عرّف ثابت TAX_RATE = 0.14 وأضف الضريبة للإجمالي، واستخدم str_replace لتغيير كلمة في وصف المنتج.",
+    "en": "Create a product page: variables for name, price, quantity, and availability. Print an HTML card with the product title (via double-quote substitution), the total price (price × quantity), and an \"available\" or \"out of stock\" badge via concatenation. Define a TAX_RATE = 0.14 constant, add tax to the total, and use str_replace to change a word in the product description."
+  },
+  "summary": {
+    "ar": "متغيرات PHP بـ $ بلا إعلان نوع: int وfloat وstring وbool وarray وnull. المزدوجة تفسر والمفردة تحفظ، والنقطة تلصق و.= تلحق، وconst للثوابت، ودوال النصوص الجاهزة تنجز الكثير.",
+    "en": "PHP variables take $ with no type declaration: int, float, string, bool, array, and null. Double quotes interpret and single quotes preserve, the dot concatenates and .= appends, const declares constants, and ready string functions accomplish much."
+  }
+},
+{
+  "explanation": {
+    "ar": "الشروط في PHP مألوفة: if تفحص شرطًا وelse if تسلسل بدائل وelse تلتقط الباقي، بمعاملات المقارنة المعتادة (== و!= و> و<) والمنطقية (&& و|| و!). لكن انتبه لفخ PHP الشهير: == تساوي \"مرنة\" تحول الأنواع قبل المقارنة فتعتبر \"5\" و5 متساويين و\"0\" وfalse كذلك، بينما === التساوي الصارم يقارن القيمة والنوع معًا وهو الاختيار الآمن دائمًا، ومثله !== للنفي الصارم. وأضافت PHP 8 بنية match الأنيقة: تقارن قيمة باحتمالات وتعيد نتيجة بصيغة قصيرة، بمقارنة صارمة مدمجة وبلا break، وتدعم default وترمي خطأ عند غياب تطابق بلا default. وللشروط القصيرة المعامل الثلاثي ? : والعامل ?? الذي يعيد البديل عند null: $name = $_GET['name'] ?? 'زائر'.",
+    "en": "Conditions in PHP are familiar: if checks a condition, else if chains alternatives, and else catches the rest, with the usual comparison operators (==, !=, >, <) and logical ones (&&, ||, !). But beware PHP's famous trap: == is \"loose\" equality, converting types before comparing, so \"5\" and 5 count as equal, as do \"0\" and false, while === strict equality compares value and type together and is always the safe choice, with !== its strict negation. PHP 8 added the elegant match construct: it compares a value against possibilities and returns a result in short form, with built-in strict comparison and no break, supporting default and throwing an error on a matchless value without one. For short conditions there is the ternary ? : and the ?? operator returning a fallback on null: $name = $_GET['name'] ?? 'visitor'."
+  },
+  "code": """<?php
+$grade = 85;
+
+// if الكلاسيكية
+if ($grade >= 90) {
+    echo \"ممتاز\";
+} elseif ($grade >= 75) {
+    echo \"جيد جدًا\";
+} elseif ($grade >= 50) {
+    echo \"ناجح\";
+} else {
+    echo \"راسب\";
+}
+
+// فخ == مقابل أمان ===
+var_dump(\"5\" == 5);    // true (مرنة: حولت النص لرقم)
+var_dump(\"5\" === 5);   // false (صارمة: نوعان مختلفان)
+var_dump(0 == \"a\");    // سلوك مرن محيّر
+var_dump(0 === \"a\");   // false بأمان
+
+// match: البديل الحديث الأنيق (PHP 8+)
+$day = 3;
+$type = match ($day) {
+    1, 7      => \"عطلة\",
+    2, 3, 4   => \"بداية الأسبوع\",
+    5, 6      => \"نهايته\",
+    default   => \"يوم غير معروف\",
+};
+echo $type;
+
+// الثلاثي و??
+$status = $grade >= 50 ? \"ناجح\" : \"راسب\";
+$username = $_GET['user'] ?? 'زائر';
+echo \"أهلًا $username\";
+?>""",
+  "codeExplanation": {
+    "ar": [
+      "elseif كلمة واحدة في PHP (وتعمل else if أيضًا).",
+      "== تحول الأنواع قبل المقارنة فتأتي بنتائج مفاجئة مع النصوص والأرقام.",
+      "=== تقارن القيمة والنوع معًا: عادة احترافية إلزامية تقريبًا.",
+      "match تعيد قيمة تخزن مباشرة، وتفصل احتمالاتها بفواصل وتنتهي بفاصلة منقوطة.",
+      "1, 7 => تجمع قيمًا متعددة لنفس النتيجة، وdefault للحالات الباقية.",
+      "match تقارن بصرامة === تلقائيًا: ميزة أمان مدمجة.",
+      "?? تعيد الطرف الأيسر إن كان موجودًا غير null وإلا الأيمن: مثالية للمدخلات الاختيارية."
+    ],
+    "en": [
+      "elseif is one word in PHP (else if also works).",
+      "== converts types before comparing, yielding surprising results with text and numbers.",
+      "=== compares value and type together: a nearly mandatory professional habit.",
+      "match returns a value stored directly, separates its possibilities with commas, and ends with a semicolon.",
+      "1, 7 => groups multiple values for one result, with default for the rest.",
+      "match compares strictly with === automatically: a built-in safety feature.",
+      "?? returns the left side when it exists and is not null, otherwise the right: ideal for optional inputs."
+    ]
+  },
+  "commonMistakes": {
+    "ar": [
+      "استخدام == مع مدخلات المستخدم فتتسلل مقارنات زائفة كـ \"0\" == false.",
+      "نسيان فاصلة منقوطة بعد match الأخيرة؛ هي تعبير لا بنية تحكم.",
+      "match بلا default وقيمة غير متوقعة فترمي استثناء UnhandledMatchError.",
+      "خلط ?? مع ?: الاختصار القديم ?: الذي يفحص الصدق لا الوجود.",
+      "معاملات منطقية words (and وor) بأولوية منخفضة تخالف التوقع؛ استخدم && و||."
+    ],
+    "en": [
+      "Using == with user input, letting false matches like \"0\" == false slip through.",
+      "Forgetting the semicolon after the final match; it is an expression, not a control structure.",
+      "match with no default meeting an unexpected value, throwing an UnhandledMatchError.",
+      "Mixing up ?? with the old ?: shortcut, which checks truthiness, not existence.",
+      "Word logical operators (and, or) with low precedence defying expectations; use && and ||."
+    ]
+  },
+  "exercise": {
+    "ar": "اكتب نظام تقييم مطعم: اقرأ التقييم (1-5) من $_GET ?? 3 واطبع وصفه بـ match (1: سيئ، 2: مقبول، 3: جيد، 4: جيد جدًا، 5: ممتاز). ثم بـ if-elseif: إن كان التقييم 4 فأكثر اعرض \"موصى به\"، و3 \"جيد\"، وأقل \"يحتاج تحسينًا\". قارن بـ === في كل مكان وجرّب إدخال \"5\" كنص ولاحظ الفرق.",
+    "en": "Write a restaurant rating system: read the rating (1-5) from $_GET ?? 3 and print its description with match (1: bad, 2: acceptable, 3: good, 4: very good, 5: excellent). Then with if-elseif: for 4 or more show \"recommended\", for 3 \"good\", below \"needs improvement\". Compare with === everywhere and try entering \"5\" as text, noticing the difference."
+  },
+  "summary": {
+    "ar": "if وelseif وelse بمعاملات مألوفة، لكن === الصارم واجب على == المرنة. match في PHP 8 تعيد قيمة بمقارنة صارمة أنيقة، و?? يوفر بديلًا آمنًا للقيم الغائبة.",
+    "en": "if, elseif, and else use familiar operators, but strict === is a duty over loose ==. PHP 8's match returns values with elegant strict comparison, and ?? provides a safe fallback for missing values."
+  }
+},
+{
+  "explanation": {
+    "ar": "الحلقات في PHP أربع صيغ تغطي كل حاجة. for الكلاسيكية بثلاثة أجزاء للعدد المعلوم: for ($i = 0; $i < 10; $i++). while تكرر ما دام الشرط وتناسب المجهول: اقرأ صفوف قاعدة بيانات حتى تجف. do-while تضمن تنفيذًا أوليًا قبل الفحص. ونجمة PHP الحقيقية foreach: صممت للمصفوفات والبيانات وتأتي بصيغتين: foreach ($arr as $value) للقيم فقط، وforeach ($arr as $key => $value) للمفاتيح والقيم معًا وهي ضرورية للمصفوفات الترابطية. وكالعادة break يخرج وcontinue يتخطى. استخداماتها اليومية في الويب: توليد قوائم HTML من مصفوفة منتجات، وبناء جداول من نتائج قاعدة البيانات، وطباعة قوائم منسدلة. القاعدة: للمصفوفات foreach دائمًا، وfor عندما يهمك العدّاد نفسه.",
+    "en": "PHP has four loop forms covering every need. Classic for with three parts for known counts: for ($i = 0; $i < 10; $i++). while repeats while the condition holds, suiting the unknown: read database rows until they run dry. do-while guarantees an initial run before checking. And PHP's real star, foreach: designed for arrays and data, coming in two forms: foreach ($arr as $value) for values only, and foreach ($arr as $key => $value) for keys and values together, essential for associative arrays. As usual, break exits and continue skips. Everyday web uses: generating HTML lists from a products array, building tables from database results, and printing dropdown menus. The rule: foreach always for arrays, for when the counter itself matters."
+  },
+  "code": """<?php
+// for: عدّاد معلوم
+for ($i = 1; $i <= 5; $i++) {
+    echo \"<p>السطر رقم $i</p>\";
+}
+
+// while: حتى يتحقق هدف
+$count = 0;
+$total = 0;
+while ($total < 100) {
+    $count++;
+    $total += $count * 5;
+}
+echo \"وصلنا لـ $total بعد $count خطوة\";
+
+// foreach بالقيم: توليد قائمة HTML
+$skills = [\"HTML\", \"CSS\", \"PHP\", \"SQL\"];
+echo \"<ul>\";
+foreach ($skills as $skill) {
+    echo \"<li>$skill</li>\";
+}
+echo \"</ul>\";
+
+// foreach بالمفاتيح والقيم: مصفوفة ترابطية
+$prices = [
+    \"قهوة\" => 45,
+    \"شاي\"  => 25,
+    \"عصير\" => 35,
+];
+echo \"<table border='1'>\";
+foreach ($prices as $item => $price) {
+    echo \"<tr><td>$item</td><td>$price جنيه</td></tr>\";
+}
+echo \"</table>\";
+
+// break و continue
+foreach ($skills as $skill) {
+    if ($skill === \"CSS\") continue;   // تخطَّ
+    if ($skill === \"SQL\") break;      // توقف
+    echo $skill . \" \";                // HTML PHP
+}
+?>""",
+  "codeExplanation": {
+    "ar": [
+      "$i بعدّاد for متغير PHP عادي بـ $ كسائر المتغيرات.",
+      "while تناسب شروط \"حتى\": هنا حتى يتجاوز المجموع 100.",
+      "foreach بالقيم أبسط صيغة: كل دورة تأخذ العنصر التالي في $skill.",
+      "توليد HTML داخل الحلقة هو الاستخدام الذهبي: قائمة كاملة من مصفوفة.",
+      "$item => $price تجلب مفتاح الخانة وقيمتها معًا في كل دورة.",
+      "المصفوفة الترابطية بـ [] ومفاتيح مسماة: قاموس PHP السحري.",
+      "continue يتخطى CSS وbreak يوقف عند SQL فيطبع HTML PHP فقط."
+    ],
+    "en": [
+      "The for counter $i is an ordinary PHP variable with $, like all variables.",
+      "while suits \"until\" conditions: here, until the total passes 100.",
+      "Values-only foreach is the simplest form: each round takes the next element into $skill.",
+      "Generating HTML inside the loop is the golden use: a whole list from one array.",
+      "$item => $price fetches the slot's key and value together each round.",
+      "The associative array with [] and named keys is PHP's magic dictionary.",
+      "continue skips CSS and break stops at SQL, so only HTML PHP print."
+    ]
+  },
+  "commonMistakes": {
+    "ar": [
+      "نسيان $ في $i++ داخل for فتتعطل الحلقة.",
+      "foreach على متغير ليس مصفوفة فيرمي تحذيرًا أو خطأ.",
+      "تعديل قيم المصفوفة عبر foreach العادية؛ عدّل النسخة الأصلية بالمفتاح أو استخدم & للمرجع.",
+      "حلقة while بلا تحديث للشرط فتدور أبديًا وتعلق الصفحة.",
+      "خلط كلمات الحلقة بـ HTML خارج <?php ?> فتظهر كنص خام."
+    ],
+    "en": [
+      "Forgetting $ in $i++ inside a for, breaking the loop.",
+      "Running foreach over a non-array variable, raising a warning or error.",
+      "Trying to modify array values through plain foreach; modify the original by key or use & for reference.",
+      "A while with no condition update, looping forever and hanging the page.",
+      "Mixing loop keywords with HTML outside <?php ?>, showing as raw text."
+    ]
+  },
+  "exercise": {
+    "ar": "ابنِ صفحة متجر: مصفوفة ترابطية بخمسة منتجات وأسعارها، وولّد منها جدول HTML بـ foreach مع صف أخير للإجمالي (اجمع الأسعار أثناء المرور). أضف عمود حالة: سعر فوق 100 يظهر \"فاخر\" وإلا \"اقتصادي\". ثم بـ for اطبع قائمة منسدلة <select> بخيارات الكمية من 1 إلى 10.",
+    "en": "Build a shop page: an associative array of five products with prices, generating an HTML table from it via foreach with a final totals row (sum prices during traversal). Add a status column: prices over 100 show \"luxury\", else \"economy\". Then with for, print a <select> dropdown with quantity options from 1 to 10."
+  },
+  "summary": {
+    "ar": "for للعدّاد وwhile للشرط وdo-while للتنفيذ المضمون، وforeach ملكة المصفوفات بصيغتي القيم والمفاتيح. توليد HTML من البيانات بالحلقات هو روح صفحات PHP الديناميكية.",
+    "en": "for is for counters, while for conditions, do-while for guaranteed runs, and foreach the queen of arrays in its value and key forms. Generating HTML from data with loops is the soul of dynamic PHP pages."
+  }
+}
+]
