@@ -35,12 +35,12 @@ var T = {
     copy: "نسخ الكود", copied: "تم النسخ", markDone: "تحديد كمكتمل", done: "مكتمل", mark: "أضف للمفضلة", marked: "في المفضلة", prev: "الدرس السابق", next: "الدرس التالي",
     check: "تحقق من الإجابات", score: "نتيجتك", pickAll: "اختر إجابة لكل سؤال.", qSummary: "أي جملة تلخص هذا الدرس؟", qTopic: "أي درس يتحدث عن هذا الشرح؟", retry: "حاول مرة أخرى",
     signIn: "تسجيل الدخول", signUp: "إنشاء حساب", signOut: "تسجيل الخروج", account: "حسابي", name: "الاسم", email: "البريد الإلكتروني", password: "كلمة المرور",
-    google: "المتابعة بحساب Google", haveAcc: "عندك حساب؟", noAcc: "ليس لديك حساب؟", or: "أو", loginSub: "سجّلي دخولك لحفظ تقدمك ومفضلتك على أي جهاز.",
+    google: "المتابعة بحساب Google", haveAcc: "عندك حساب؟", noAcc: "ليس لديك حساب؟", or: "أو", loginSub: "سجّل دخولك لحفظ تقدمك ومفضلتك على أي جهاز.",
     guestNote: "أنت تتعلم كضيف، التقدم محفوظ على هذا المتصفح فقط.", guestLink: "سجّل الدخول لحفظه في حسابك",
     hello: "أهلًا", mySaved: "الدروس المفضلة", noSaved: "لا توجد دروس مفضلة بعد.", myProgress: "تقدمك في المسارات", lessonsDone: "دروس مكتملة", synced: "تم حفظ تقدمك في حسابك",
     welcome: "أهلًا بك في CS MATE", signedOut: "تم تسجيل الخروج", needName: "اكتب اسمك.", level: "المستوى", mins: "دقيقة", cont: "أكمل من حيث توقفت", notFound: "الصفحة غير موجودة.",
     err_invalid: "البريد أو كلمة المرور غير صحيحة.", err_exists: "هذا البريد مسجل بالفعل، سجّل الدخول.", err_weak: "كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل.", err_email: "البريد الإلكتروني غير صالح.",
-    err_net: "لا يوجد اتصال بالإنترنت.", err_domain: "عنوان الموقع غير مسموح به في Firebase (Authorized domains).", err_op: "طريقة تسجيل الدخول غير مفعّلة في Firebase.", err_rules: "قواعد Firestore تمنع الحفظ. حدّثي الـ Rules.", err_many: "محاولات كثيرة، حاول بعد قليل.", err_gen: "حدث خطأ، حاول مرة أخرى.", err_cfg: "تعذر تحميل Firebase."
+    err_net: "لا يوجد اتصال بالإنترنت.", err_domain: "عنوان الموقع غير مسموح به في Firebase (Authorized domains).", err_op: "طريقة تسجيل الدخول غير مفعّلة في Firebase.", err_rules: "قواعد Firestore تمنع الحفظ. حدّث الـ Rules.", err_many: "محاولات كثيرة، حاول بعد قليل.", err_gen: "حدث خطأ، حاول مرة أخرى.", err_cfg: "تعذر تحميل Firebase."
   },
   en: {
     navHome: "Home", navCourses: "Programming", navRoadmap: "Learning Roadmap", navAbout: "About",
@@ -315,6 +315,8 @@ function viewLesson(cid, i) {
   var done = isDone(cid, l.id), mk = isMark(cid, l.id), best = state.quiz[cid + ":" + l.id];
   var notes = (l.codeNotes || (l.codeExplanation && (l.codeExplanation[lang] || l.codeExplanation.en))) || [];
   var mist = (l.commonMistakes && (l.commonMistakes[lang] || l.commonMistakes.en)) || [];
+  if (typeof notes === "string") notes = notes.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  if (typeof mist === "string") mist = mist.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
   var qs = makeQuiz(cid, i);
   var html = '<div class="csm-wrap"><a class="csm-back" href="#course/' + cid + '">&larr; ' + esc(t("lessonList")) + "</a>" +
     '<div class="csm-head"><div class="csm-meta"><span><bdi dir="ltr">' + esc(tx(c.name)) + "</bdi></span><span><bdi dir=\"ltr\">" + (i + 1) + " / " + ls.length + "</bdi></span>" +
