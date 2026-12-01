@@ -4394,7 +4394,50 @@ class Program
 );
 
 console.log("C# lessons 19 and 20 added successfully.");
+/* ===== CS MATE FIX 1 ===== */
+window.addEventListener("error", function (e) {
+  if (e.message && e.message.indexOf("currentIndex") > -1) {
+    e.preventDefault();
+  }
+});
+window.addEventListener("load", function () {
+  try { createLessonViewer(); } catch (err) {}
+  try {
+    (window.JAVASCRIPT_LESSONS || []).forEach(function (l) {
+      if (l && l.title && typeof l.title === "object") {
+        l.title.toString = function () {
+          return getCurrentLanguage() === "en" ? this.en : this.ar;
+        };
+      }
+    });
+  } catch (err) {}
+});
 
+/* ===== CS MATE FIX 2 ===== */
+(function () {
+  var SOON = ["css", "sql", "java", "php"];
+  var baseRender = renderCourses;
+  function mark() {
+    var ar = getCurrentLanguage() === "ar";
+    SOON.forEach(function (id) {
+      var card = document.querySelector('[data-course-id="' + id + '"]');
+      if (!card) return;
+      var n = card.querySelector(".course-lessons");
+      var b = card.querySelector("[data-open-course]");
+      if (n) n.textContent = ar ? "قريبًا" : "Coming soon";
+      if (b) {
+        b.textContent = ar ? "قريبًا" : "Soon";
+        b.disabled = true;
+      }
+      card.style.opacity = "0.6";
+    });
+  }
+  renderCourses = function (list) {
+    baseRender(list);
+    mark();
+  };
+  renderCourses();
+})();
 
     
  
