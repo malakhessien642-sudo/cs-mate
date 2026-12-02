@@ -85,7 +85,7 @@ function toast(m) {
 var state = normalize(rd(KEY.state, null));
 function normalize(s) {
   s = s && typeof s === "object" ? s : {};
-  return { done: s.done && typeof s.done === "object" ? s.done : {}, marks: Array.isArray(s.marks) ? s.marks : [], quiz: s.quiz && typeof s.quiz === "object" ? s.quiz : {}, last: s.last || null };
+  return { done: s.done && typeof s.done === "object" ? s.done : {}, marks: Array.isArray(s.marks) ? s.marks : [], quiz: s.quiz && typeof s.quiz === "object" ? s.quiz : {}, last: s.last || null, exam: s.exam && typeof s.exam === "object" ? s.exam : {} };
 }
 function merge(a, b) {
   var o = normalize({});
@@ -100,6 +100,7 @@ function merge(a, b) {
       if (!cur || (q && q.s / (q.t || 1) > cur.s / (cur.t || 1))) o.quiz[k] = q;
     });
   });
+  [a, b].forEach(function (x) { Object.keys(x.exam || {}).forEach(function (k) { var e = x.exam[k], cur = o.exam[k]; if (e && e.passed && (!cur || (e.date || "") < (cur.date || "") || !cur.passed)) o.exam[k] = e; }); });
   o.last = (b.last || a.last) || null;
   return o;
 }
@@ -277,12 +278,12 @@ function viewCourse(id) {
   $("#appView").innerHTML = '<div class="csm-wrap"><a class="csm-back" href="#courses">&larr; ' + esc(t("backCourses")) + "</a>" +
     '<div class="csm-head"><div class="csm-meta"><span>' + esc(tx(c.level)) + "</span><span>" + ls.length + " " + esc(t("lessonsWord")) + '</span></div><h1><bdi dir="ltr">' + esc(tx(c.name)) + "</bdi></h1><p>" + esc(tx(c.description)) + "</p>" +
     '<div class="csm-bar"><i style="width:' + pct + '%"></i></div><p style="margin-top:8px;font-size:14px">' + esc(t("progress")) + ": " + d + " " + esc(t("of")) + " " + ls.length + " (" + pct + "%)</p>" +
-    '<div class="csm-actions"><a class="csm-btn pri" href="#lesson/' + id + "/" + cont + '">' + esc(d ? t("cont") : t("start")) + "</a></div></div>" +
+    '<div class="csm-actions"><a class="csm-btn pri" href="#lesson/' + id + "/" + cont + '">' + esc(d ? t("cont") : t("start")) + "</a>" + (d >= ls.length ? '<a class="csm-btn ' + (passed(id) ? "ok" : "") + '" href="#exam/' + id + '">&#128221; ' + esc(t("examBtn")) + "</a>" + (passed(id) ? '<button class="csm-btn ok" type="button" id="certBtn">&#127942; ' + esc(t("certBtn")) + "</button>" : "") : "") + "</div></div>" +
     guestNote() + '<div class="csm-list">' + ls.map(function (l, i) {
       return '<a class="csm-item' + (isDone(id, l.id) ? " done" : "") + '" href="#lesson/' + id + "/" + i + '"><span class="n">' + (isDone(id, l.id) ? "&#10003;" : i + 1) + '</span><span class="t">' + esc(tx(l.title)) + "</span>" +
         (isMark(id, l.id) ? '<span class="s">&#9733;</span>' : "") + '<span class="d">' + esc(l.duration || "") + "</span></a>";
-    }).join("") + "</div></div>";
-  bindGuest(); window.scrollTo(0, 0);
+    }).join("") + "</div>" + videosHtml(id) + "</div>";
+  bindGuest(); if ($("#certBtn")) $("#certBtn").onclick = function () { openCert(id); }; window.scrollTo(0, 0);
 }
 
 function pick(pool, n, seed) {
@@ -344,7 +345,7 @@ function viewLesson(cid, i) {
     var txt = l.code, ok = function () { toast(t("copied")); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
   };
-  $("#doneBtn").onclick = function () { toggleDone(cid, l.id); viewLesson(cid, i); };
+  $("#doneBtn").onclick = function () { var was = allDone(cid); toggleDone(cid, l.id); viewLesson(cid, i); if (!was && allDone(cid)) toast(t("examBtn") + ": " + tx(course(cid).name)); };
   $("#markBtn").onclick = function () { toggleMark(cid, l.id); viewLesson(cid, i); };
   var chk = $("#qCheck");
   if (chk) chk.onclick = function () {
@@ -390,12 +391,194 @@ function viewAccount() {
   window.scrollTo(0, 0);
 }
 
+/* ---------- final exam + completion certificate ---------- */
+var PASS = 0.7, EXAM_N = 10;
+T.ar.examBtn = "الاختبار النهائي"; T.ar.examTitle = "الاختبار النهائي"; T.ar.examIntro = "10 أسئلة من دروس المسار. تحتاج 70% أو أكثر لتحصل على الشهادة. يمكنك إعادة المحاولة بأسئلة جديدة."; T.ar.examSubmit = "تسليم الاختبار";
+T.ar.examPass = "مبروك! نجحت في الاختبار"; T.ar.examFail = "لم تصل لنسبة النجاح بعد. راجع الدروس وحاول مرة أخرى."; T.ar.examRetry = "إعادة المحاولة"; T.ar.examLocked = "أكمل كل دروس المسار أولًا لفتح الاختبار النهائي.";
+T.ar.certBtn = "شهادتك"; T.ar.certName = "اكتب اسمك كما تريده في الشهادة"; T.ar.certMake = "إنشاء الشهادة"; T.ar.certDl = "تحميل الشهادة (صورة)"; T.ar.certPrint = "طباعة / حفظ PDF"; T.ar.certClose = "إغلاق"; T.ar.certEdit = "تغيير الاسم";
+T.ar.scoreWord = "النتيجة"; T.ar.certPhoto = "أضف صورتك الشخصية (اختياري)"; T.ar.certPhotoRm = "إزالة الصورة";
+T.en.examBtn = "Final exam"; T.en.examTitle = "Final exam"; T.en.examIntro = "10 questions from the track lessons. You need 70% or more to earn the certificate. You can retry with new questions."; T.en.examSubmit = "Submit exam";
+T.en.examPass = "Congratulations! You passed the exam"; T.en.examFail = "You have not reached the pass mark yet. Review the lessons and try again."; T.en.examRetry = "Try again"; T.en.examLocked = "Finish every lesson in the track first to unlock the final exam.";
+T.en.certBtn = "Your certificate"; T.en.certName = "Type your name as it should appear on the certificate"; T.en.certMake = "Create certificate"; T.en.certDl = "Download certificate (image)"; T.en.certPrint = "Print / Save as PDF"; T.en.certClose = "Close"; T.en.certEdit = "Change name";
+T.en.scoreWord = "Score"; T.en.certPhoto = "Add your profile photo (optional)"; T.en.certPhotoRm = "Remove photo";
+T.ar.vidTitle = "شاهد على يوتيوب"; T.ar.vidDesc = "شروحات مختارة لهذا المسار على يوتيوب."; T.ar.vidWatch = "شاهد على يوتيوب";
+T.en.vidTitle = "Watch on YouTube"; T.en.vidDesc = "Hand-picked YouTube tutorials for this track."; T.en.vidWatch = "Watch on YouTube";
+function localDate() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+function allDone(cid) { var n = (LESSONS[cid] || []).length; return n > 0 && doneCount(cid) >= n; }
+function passed(cid) { return !!(state.exam && state.exam[cid] && state.exam[cid].passed); }
+function certHash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(16).toUpperCase().padStart(8, "0"); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function buildExam(cid) {
+  var idx = shuffle((LESSONS[cid] || []).map(function (l, i) { return i; })), out = [];
+  for (var k = 0; k < idx.length && out.length < EXAM_N; k++) {
+    var qs = makeQuiz(cid, idx[k]); if (!qs.length) continue;
+    var q = qs[Math.floor(Math.random() * qs.length)], correct = q.opts[q.ans], opts = shuffle(q.opts);
+    out.push({ text: q.text, opts: opts, ans: opts.indexOf(correct) });
+  }
+  return out;
+}
+function viewExam(cid) {
+  var c = course(cid);
+  if (!c || !(LESSONS[cid] || []).length) { location.hash = "#home"; return; }
+  show("app"); window.scrollTo(0, 0);
+  var back = '<a class="csm-back" href="#course/' + cid + '">&larr; ' + esc(tx(c.name)) + "</a>";
+  if (!allDone(cid)) { $("#appView").innerHTML = '<div class="csm-wrap">' + back + '<section class="csm-card"><p>' + esc(t("examLocked")) + "</p></section></div>"; return; }
+  var qs = buildExam(cid);
+  $("#appView").innerHTML = '<div class="csm-wrap">' + back + '<div class="csm-head"><h1>' + esc(t("examTitle")) + ' <bdi dir="ltr">' + esc(tx(c.name)) + "</bdi></h1><p>" + esc(t("examIntro")) + "</p></div>" +
+    '<section class="csm-card">' + qs.map(function (q, qi) {
+      return '<div class="csm-q"><p style="font-weight:700;white-space:pre-line">' + (qi + 1) + ". " + esc(q.text) + "</p>" + q.opts.map(function (o, oi) {
+        return '<label class="csm-opt"><input type="radio" name="x' + qi + '" value="' + oi + '"><span>' + esc(o) + "</span></label>";
+      }).join("") + "</div>";
+    }).join("") + '<div class="csm-msg" id="xMsg"></div><div class="csm-actions"><button class="csm-btn pri" type="button" id="xGo">' + esc(t("examSubmit")) + '</button></div></section><div id="xRes"></div></div>';
+  $("#xGo").onclick = function () {
+    var ok = 0, all = true;
+    qs.forEach(function (q, qi) { if (!$('input[name="x' + qi + '"]:checked')) all = false; });
+    if (!all) { $("#xMsg").textContent = t("pickAll"); $("#xMsg").className = "csm-msg err"; return; }
+    qs.forEach(function (q, qi) {
+      var sel = Number($('input[name="x' + qi + '"]:checked').value), labels = $$('input[name="x' + qi + '"]').map(function (r) { return r.parentNode; });
+      labels.forEach(function (lb, oi) { lb.className = "csm-opt" + (oi === q.ans ? " good" : oi === sel ? " bad" : ""); });
+      if (sel === q.ans) ok++;
+    });
+    var pct = Math.round((ok / qs.length) * 100), pass = ok / qs.length >= PASS;
+    $("#xGo").disabled = true;
+    state.exam = state.exam || {};
+    var prev = state.exam[cid];
+    if (pass && !(prev && prev.passed)) state.exam[cid] = { passed: true, pct: pct, date: localDate() };
+    else if (pass && prev && pct > prev.pct) { prev.pct = pct; }
+    persist();
+    $("#xMsg").textContent = t("scoreWord") + ": " + ok + " / " + qs.length + " (" + pct + "%)";
+    $("#xMsg").className = "csm-msg " + (pass ? "ok" : "err");
+    $("#xRes").innerHTML = '<section class="csm-card"><h2>' + esc(pass ? t("examPass") : t("examFail")) + '</h2><div class="csm-actions">' +
+      (pass ? '<button class="csm-btn ok" type="button" id="xCert">&#127942; ' + esc(t("certBtn")) + "</button>" : "") +
+      '<button class="csm-btn" type="button" id="xRetry">' + esc(t("examRetry")) + "</button></div></section>";
+    if (pass) $("#xCert").onclick = function () { openCert(cid); };
+    $("#xRetry").onclick = function () { viewExam(cid); };
+    $("#xRes").scrollIntoView();
+  };
+}
+function loadFonts() {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.all(["800 60px 'Playfair Display'", "600 30px 'Playfair Display'", "400 60px 'Great Vibes'", "800 60px Cairo", "500 30px Cairo", "500 30px Inter", "700 30px Inter"].map(function (f) { return document.fonts.load(f, "AaشHello"); })).catch(function () {});
+}
+function drawCert(cid, name, photo) {
+  var c = course(cid), ex = state.exam[cid], W = 1600, H = 1130, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var g = cv.getContext("2d"), SERIF = "'Playfair Display', Georgia, serif", AR = "Cairo, 'Noto Sans Arabic', Arial, sans-serif", SANS = "Inter, Arial, sans-serif", SCRIPT = "'Great Vibes', 'Brush Script MT', cursive";
+  var NAVY = "#f1f3ff", GOLD = "#a855f7", GOLD2 = "#36d9f5", INK = "#aeb4d6", BLUE = "#4f8cff";
+  var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#080914"); bg.addColorStop(1, "#161a3a"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // faint watermark pattern
+  g.save(); g.globalAlpha = 0.045; g.fillStyle = NAVY; g.font = "800 120px " + SANS; g.textAlign = "center";
+  for (var yy = 160; yy < H; yy += 220) for (var xx = 130 + ((yy / 220) % 2) * 130; xx < W; xx += 260) g.fillText("</>", xx, yy);
+  g.restore();
+  // borders
+  var gb = g.createLinearGradient(0, 0, W, 0); gb.addColorStop(0, GOLD); gb.addColorStop(0.5, BLUE); gb.addColorStop(1, GOLD2);
+  g.strokeStyle = gb; g.lineWidth = 14; g.strokeRect(34, 34, W - 68, H - 68);
+  g.strokeStyle = "#2c3160"; g.lineWidth = 3; g.strokeRect(62, 62, W - 124, H - 124);
+  g.strokeStyle = GOLD; g.lineWidth = 1.5; g.strokeRect(74, 74, W - 148, H - 148);
+  [[74, 74, 1, 1], [W - 74, 74, -1, 1], [74, H - 74, 1, -1], [W - 74, H - 74, -1, -1]].forEach(function (p) {
+    g.save(); g.translate(p[0], p[1]); g.scale(p[2], p[3]); g.fillStyle = BLUE; g.fillRect(0, 0, 64, 10); g.fillRect(0, 0, 10, 64);
+    g.fillStyle = GOLD; g.beginPath(); g.moveTo(26, 26); g.lineTo(46, 26); g.lineTo(26, 46); g.closePath(); g.fill(); g.restore();
+  });
+  if (photo) {
+    var px = W - 215, py = 192, pr = 62, pg = g.createLinearGradient(px - pr, py - pr, px + pr, py + pr); pg.addColorStop(0, GOLD); pg.addColorStop(0.5, BLUE); pg.addColorStop(1, GOLD2);
+    g.fillStyle = pg; g.beginPath(); g.arc(px, py, pr + 7, 0, Math.PI * 2); g.fill();
+    g.save(); g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.clip();
+    var sc = Math.max((2 * pr) / photo.width, (2 * pr) / photo.height), dw = photo.width * sc, dh = photo.height * sc;
+    g.drawImage(photo, px - dw / 2, py - dh / 2, dw, dh); g.restore();
+  }
+  g.textAlign = "center"; g.direction = "ltr";
+  function T1(txt, y, font, color, dir) { g.direction = dir || "ltr"; g.font = font; g.fillStyle = color; g.fillText(txt, W / 2, y); g.direction = "ltr"; }
+  // logo
+  var r = 40, lx = W / 2 - r, ly = 118; var lg = g.createLinearGradient(lx, ly, lx + 2 * r, ly + 2 * r); lg.addColorStop(0, GOLD); lg.addColorStop(1, BLUE); g.fillStyle = lg; g.beginPath(); g.moveTo(lx + 14, ly); g.arcTo(lx + 2 * r, ly, lx + 2 * r, ly + 2 * r, 14); g.arcTo(lx + 2 * r, ly + 2 * r, lx, ly + 2 * r, 14); g.arcTo(lx, ly + 2 * r, lx, ly, 14); g.arcTo(lx, ly, lx + 2 * r, ly, 14); g.fill();
+  T1("</>", ly + 54, "800 32px " + SANS, "#ffffff");
+  T1("CS MATE", 250, "700 30px " + SANS, NAVY);
+  T1("CERTIFICATE OF COMPLETION", 335, "800 66px " + SERIF, NAVY);
+  T1("شهادة إتمام", 405, "800 52px " + AR, GOLD, "rtl");
+  g.strokeStyle = GOLD; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 160, 435); g.lineTo(W / 2 + 160, 435); g.stroke();
+  g.fillStyle = GOLD; g.beginPath(); g.moveTo(W / 2, 427); g.lineTo(W / 2 + 8, 435); g.lineTo(W / 2, 443); g.lineTo(W / 2 - 8, 435); g.fill();
+  T1("This is to certify that  |  نشهد بأن", 490, "500 27px " + SANS, INK);
+  var isAr = /[\u0600-\u06FF]/.test(name), size = 96, f;
+  function nf(s) { return isAr ? "800 " + s + "px " + AR : "400 " + s + "px " + SCRIPT; }
+  g.font = nf(size); while (g.measureText(name).width > W - 360 && size > 36) { size -= 4; g.font = nf(size); }
+  T1(name, 598, nf(size), NAVY, isAr ? "rtl" : "ltr");
+  g.strokeStyle = BLUE; g.lineWidth = 1.5; g.beginPath(); g.moveTo(330, 628); g.lineTo(W - 330, 628); g.stroke();
+  T1("has successfully completed the track and passed the final exam", 688, "500 27px " + SANS, INK);
+  T1("أتمّ بنجاح مسار الدورة واجتاز الاختبار النهائي", 730, "500 27px " + AR, INK, "rtl");
+  var cname = tx(c.name); T1(c.name.en + (c.name.ar && c.name.ar !== c.name.en ? "  |  " + c.name.ar : ""), 805, "800 58px " + SERIF, NAVY);
+  T1((ex.pct) + "%  " + "score  |  النتيجة", 858, "600 27px " + SANS, GOLD);
+  // seal
+  var sx = W / 2, sy = 950, sr = 66, i;
+  var rg = g.createLinearGradient(sx - 70, sy, sx + 70, sy); rg.addColorStop(0, GOLD); rg.addColorStop(1, BLUE); g.fillStyle = rg; g.beginPath(); g.moveTo(sx - 38, sy + 40); g.lineTo(sx - 70, sy + 125); g.lineTo(sx - 40, sy + 108); g.lineTo(sx - 18, sy + 128); g.lineTo(sx - 6, sy + 55); g.fill();
+  g.beginPath(); g.moveTo(sx + 38, sy + 40); g.lineTo(sx + 70, sy + 125); g.lineTo(sx + 40, sy + 108); g.lineTo(sx + 18, sy + 128); g.lineTo(sx + 6, sy + 55); g.fill();
+  var sg = g.createRadialGradient(sx - 15, sy - 20, 10, sx, sy, sr + 6); sg.addColorStop(0, GOLD2); sg.addColorStop(0.5, BLUE); sg.addColorStop(1, GOLD);
+  g.fillStyle = sg; g.beginPath(); for (i = 0; i < 48; i++) { var a = (i / 48) * Math.PI * 2, rr = i % 2 ? sr : sr + 7; g.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); } g.closePath(); g.fill();
+  g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.beginPath(); g.arc(sx, sy, sr - 12, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = "#ffffff"; g.beginPath(); for (i = 0; i < 10; i++) { var b = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? 11 : 26; g.lineTo(sx + Math.cos(b) * q, sy - 6 + Math.sin(b) * q); } g.closePath(); g.fill();
+  T1("CS MATE", sy + 40, "800 15px " + SANS, "#ffffff");
+  // signature (left) and date/id (right)
+  g.strokeStyle = NAVY; g.lineWidth = 1.5; g.beginPath(); g.moveTo(190, 990); g.lineTo(500, 990); g.stroke();
+  g.textAlign = "center"; g.font = "400 58px " + SCRIPT; g.fillStyle = NAVY; g.fillText("Queen", 345, 962);
+  g.font = "500 20px " + SANS; g.fillStyle = INK; g.fillText("Authorized signature", 345, 1015);
+  g.direction = "rtl"; g.font = "500 20px " + AR; g.fillText("توقيع المنصة", 345, 1042); g.direction = "ltr";
+  g.strokeStyle = NAVY; g.beginPath(); g.moveTo(W - 500, 990); g.lineTo(W - 190, 990); g.stroke();
+  g.font = "700 28px " + SANS; g.fillStyle = NAVY; g.fillText(ex.date, W - 345, 972);
+  g.font = "500 20px " + SANS; g.fillStyle = INK; g.fillText("Date of issue", W - 345, 1015);
+  g.direction = "rtl"; g.font = "500 20px " + AR; g.fillText("تاريخ الإصدار", W - 345, 1042); g.direction = "ltr";
+  var id = "CSM-" + cid.toUpperCase().slice(0, 4) + "-" + certHash(name + "|" + cid + "|" + ex.date);
+  g.font = "500 16px " + SANS; g.fillStyle = "#8a90b8"; g.fillText("No. " + id, W - 345, 1070);
+  return cv;
+}
+function openCert(cid) {
+  var m = $("#authModal"), saved = rd("csmate_certname", "") || (user && user.displayName) || "", photoUrl = rd("csmate_certphoto", "");
+  function close() { m.hidden = true; m.innerHTML = ""; }
+  function ask() {
+    m.hidden = false;
+    m.innerHTML = '<div class="csm-card" style="max-width:480px;width:100%"><h2>' + esc(t("examPass")) + '</h2><label class="csm-field"><span>' + esc(t("certName")) + '</span><input id="certNm" type="text" value="' + esc(saved) + '" style="direction:inherit"></label>' +
+      '<label class="csm-field"><span>' + esc(t("certPhoto")) + '</span><input id="certPh" type="file" accept="image/*"></label>' + (photoUrl ? '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><img src="' + photoUrl + '" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"><button class="csm-btn" id="certPhRm" type="button">' + esc(t("certPhotoRm")) + "</button></div>" : "") +
+      '<div class="csm-actions"><button class="csm-btn pri" id="certGo" type="button">' + esc(t("certMake")) + '</button><button class="csm-btn" id="certX" type="button">' + esc(t("certClose")) + "</button></div></div>";
+    $("#certX").onclick = close;
+    if ($("#certPhRm")) $("#certPhRm").onclick = function () { photoUrl = ""; wr("csmate_certphoto", ""); ask(); };
+    $("#certPh").onchange = function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      var rdr = new FileReader(); rdr.onload = function () {
+        var im = new Image(); im.onload = function () {
+          var c2 = document.createElement("canvas"), n = 320, sc = Math.max(n / im.width, n / im.height); c2.width = n; c2.height = n;
+          c2.getContext("2d").drawImage(im, (n - im.width * sc) / 2, (n - im.height * sc) / 2, im.width * sc, im.height * sc);
+          photoUrl = c2.toDataURL("image/jpeg", 0.85); wr("csmate_certphoto", photoUrl);
+          var nv = $("#certNm").value; saved = nv.trim() || saved; ask();
+        }; im.src = rdr.result;
+      }; rdr.readAsDataURL(f);
+    };
+    $("#certGo").onclick = function () { var v = $("#certNm").value.trim(); if (!v) { $("#certNm").focus(); return; } saved = v; wr("csmate_certname", v); view(v); };
+  }
+  function view(name) {
+    var imgP = photoUrl ? new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = photoUrl; }) : Promise.resolve(null);
+    Promise.all([loadFonts(), imgP]).then(function (r) {
+      var cv = drawCert(cid, name, r[1]), url = cv.toDataURL("image/png");
+      m.hidden = false;
+      m.innerHTML = '<div class="csm-card" style="max-width:960px;width:100%;max-height:92vh;overflow:auto"><img id="certImg" alt="certificate" src="' + url + '" style="width:100%;border-radius:8px;display:block">' +
+        '<div class="csm-actions" style="margin-top:14px"><a class="csm-btn pri" id="certDl" download="CS-MATE-certificate-' + esc(cid) + '.png" href="' + url + '">' + esc(t("certDl")) + '</a><button class="csm-btn" id="certPr" type="button">' + esc(t("certPrint")) + '</button><button class="csm-btn" id="certEd" type="button">' + esc(t("certEdit")) + '</button><button class="csm-btn" id="certX" type="button">' + esc(t("certClose")) + "</button></div></div>";
+      $("#certX").onclick = close; $("#certEd").onclick = ask;
+      $("#certPr").onclick = function () { var w = window.open("", "_blank"); if (!w) return; w.document.write('<img src="' + url + '" style="width:100%" onload="print()">'); w.document.close(); };
+    });
+  }
+  if (!passed(cid)) { location.hash = "#exam/" + cid; return; }
+  if (saved) view(saved); else ask();
+}
+function videosHtml(cid) {
+  var v = (window.CSM_VIDEOS && window.CSM_VIDEOS[cid]) || [];
+  if (!v.length) return "";
+  return '<section class="csm-card" id="videos"><h2>&#9654; ' + esc(t("vidTitle")) + "</h2><p>" + esc(t("vidDesc")) + '</p><div class="csm-list">' + v.map(function (x) {
+    return '<a class="csm-item" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="n">&#9654;</span><span class="t">' + esc(tx(x.title)) + (x.channel ? '<div style="font-size:12px;opacity:.7">' + esc(x.channel) + "</div>" : "") + '</span><span class="d">' + esc(t("vidWatch")) + "</span></a>";
+  }).join("") + "</div></section>";
+}
+
 /* ---------- routing ---------- */
 function route() {
   var h = (location.hash || "#home").replace(/^#/, ""), p = h.split("/");
   $("#mainNav").classList.remove("is-open"); $("#menuToggle").setAttribute("aria-expanded", "false");
   if (p[0] === "course") return viewCourse(p[1]);
   if (p[0] === "lesson") return viewLesson(p[1], Number(p[2]) || 0);
+  if (p[0] === "exam") return viewExam(p[1]);
   if (p[0] === "account") return viewAccount();
   show("home"); renderCourses();
   var target = document.getElementById(p[0] || "home");
