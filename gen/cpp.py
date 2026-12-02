@@ -226,5 +226,5 @@ q("أي دالة STL ترتب عناصر vector؟","Which STL function sorts a v
 cpp_lessons = build_lessons("cpp", L)
 cpp_exam = build_exam(Q)
 course = {"id":"cpp","name":{"ar":"C++","en":"C++"},"category":"programming","icon":"C+","color":"#00599c","level":{"ar":"مبتدئ إلى متقدم","en":"Beginner to Advanced"},"description":{"ar":"من الأساسيات إلى المؤشرات والبرمجة الكائنية والقوالب بلغة سريعة وقوية.","en":"From basics to pointers, object-oriented programming and templates in a fast, powerful language."},"lessons":20}
-video = {"ar":"كورس C++ بالعربي (المدرّس غير مؤكد)","en":"C++ course in Arabic (instructor unverified)","channel":"Arabic C++ playlist","url":"https://www.youtube.com/playlist?list=PLMYF6NkLrdN9aV_DZuHoQeSxvkIUZz-mN"}
+video = {"ar":"أساسيات البرمجة بلغة C++ (Elzero Web School، أسامة الزيرو)","en":"Fundamentals of Programming with C++ (Elzero Web School, Osama Elzero)","channel":"Elzero Web School","url":"https://www.youtube.com/playlist?list=PLDoPjvoNmBAwy-rS6WKudwVeb_x63EzgS"}
 merge("cpp", course, cpp_lessons, cpp_exam, video)

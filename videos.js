@@ -1,5 +1,6 @@
 window.CSM_VIDEOS = {
-  cpp: [{ title: { ar: "كورس C++ بالعربي (المدرّس غير مؤكد)", en: "C++ course in Arabic (instructor unverified)" }, channel: "Arabic C++ playlist", url: "https://www.youtube.com/playlist?list=PLMYF6NkLrdN9aV_DZuHoQeSxvkIUZz-mN" }],
+  cpp: [{ title: { ar: "أساسيات البرمجة بلغة C++ (Elzero Web School، أسامة الزيرو)", en: "Fundamentals of Programming with C++ (Elzero Web School, Osama Elzero)" }, channel: "Elzero Web School", url: "https://www.youtube.com/playlist?list=PLDoPjvoNmBAwy-rS6WKudwVeb_x63EzgS" }],
+  typescript: [{ title: { ar: "كورس TypeScript بالعربي (Index Academy، المدرّس غير مؤكد)", en: "TypeScript course in Arabic (Index Academy, instructor unverified)" }, channel: "Index Academy", url: "https://www.youtube.com/playlist?list=PLDQ11FgmbqQNDkXDd5SScLPqJM5w4Kgjc" }],
   python: [{ title: { ar: "شرح بايثون كامل (Elzero Web School)", en: "Python full course (Elzero Web School)" }, channel: "Elzero Web School", url: "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs" }],
   sql: [{ title: { ar: "أساسيات MySQL (Elzero Web School)", en: "MySQL essentials (Elzero Web School)" }, channel: "Elzero Web School", url: "https://www.youtube.com/playlist?list=PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9" }],
   php: [{ title: { ar: "PHP Bootcamp 2022 (Elzero Web School)", en: "PHP Bootcamp 2022 (Elzero Web School)" }, channel: "Elzero Web School", url: "https://www.youtube.com/playlist?list=PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq" }],

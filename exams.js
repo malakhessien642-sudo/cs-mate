@@ -2632,5 +2632,267 @@ window.CSM_EXAMS={
    ],
    "a": 2
   }
+ ],
+ "typescript": [
+  {
+   "q": {
+    "ar": "ما الذي تضيفه TypeScript إلى JavaScript؟",
+    "en": "What does TypeScript add to JavaScript?"
+   },
+   "o": [
+    "مكتبات واجهة",
+    "أنواع ثابتة",
+    "قواعد بيانات",
+    "خادم"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الأمر الذي يترجم ملف TypeScript؟",
+    "en": "Which command compiles a TypeScript file?"
+   },
+   "o": [
+    "node",
+    "tsc",
+    "npm run",
+    "ts-run"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "كيف تكتب نوع متغير نصي؟",
+    "en": "How do you type a string variable?"
+   },
+   "o": [
+    "let a = string",
+    "let a: string",
+    "let string a",
+    "a: let string"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الذي يعطل فحص الأنواع؟",
+    "en": "What turns off type checking?"
+   },
+   "o": [
+    "unknown",
+    "never",
+    "any",
+    "void"
+   ],
+   "a": 2
+  },
+  {
+   "q": {
+    "ar": "ما نوع [\"Malak\", 19] إذا عُرّف tuple؟",
+    "en": "What type describes [\"Malak\", 19] as a tuple?"
+   },
+   "o": [
+    "string[]",
+    "[string, number]",
+    "any[]",
+    "number[]"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما قيمة Status.Shipped إذا كانت الثانية في enum بلا قيم؟",
+    "en": "What is the value of the second member in an enum with no values?"
+   },
+   "o": [
+    "0",
+    "1",
+    "2",
+    "undefined"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ماذا تعني void كنوع إرجاع؟",
+    "en": "What does void mean as a return type?"
+   },
+   "o": [
+    "ترجع نصًا",
+    "لا ترجع شيئًا",
+    "ترجع خطأ",
+    "ترجع null فقط"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ماذا تفعل علامة ? بعد اسم معامل؟",
+    "en": "What does ? after a parameter name do?"
+   },
+   "o": [
+    "تجعله مطلوبًا",
+    "تجعله اختياريًا",
+    "تحذفه",
+    "تجعله ثابتًا"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "كيف تكتب نوعًا يقبل نصًا أو رقمًا؟",
+    "en": "How do you write a type accepting a string or number?"
+   },
+   "o": [
+    "string & number",
+    "string | number",
+    "string, number",
+    "string + number"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما فائدة النوع الحرفي \"left\" | \"right\"؟",
+    "en": "What is a literal type like \"left\" | \"right\" for?"
+   },
+   "o": [
+    "تسريع الترجمة",
+    "تقييد القيم المسموحة",
+    "حذف النوع",
+    "تحويل لنص"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي كلمة تجعل خاصية في الواجهة للقراءة فقط؟",
+    "en": "Which keyword makes an interface property read-only?"
+   },
+   "o": [
+    "const",
+    "readonly",
+    "final",
+    "static"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "كيف ترث واجهة من أخرى؟",
+    "en": "How does one interface inherit from another?"
+   },
+   "o": [
+    "inherits",
+    "extends",
+    "implements",
+    "from"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما معنى private في صنف؟",
+    "en": "What does private mean in a class?"
+   },
+   "o": [
+    "متاح للجميع",
+    "داخل الصنف فقط",
+    "للقراءة فقط",
+    "ثابت"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي كلمة تُلزم صنفًا بشكل واجهة؟",
+    "en": "Which keyword binds a class to an interface?"
+   },
+   "o": [
+    "extends",
+    "implements",
+    "uses",
+    "abstract"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الصنف الذي لا يمكن إنشاء كائن منه؟",
+    "en": "Which class cannot be instantiated?"
+   },
+   "o": [
+    "final",
+    "abstract",
+    "static",
+    "private"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الرمز الذي يمثل نوعًا عامًا غالبًا؟",
+    "en": "What commonly stands for a generic type?"
+   },
+   "o": [
+    "X",
+    "T",
+    "G فقط",
+    "N"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي فحص يضيّق نوع نص أو رقم؟",
+    "en": "Which check narrows string vs number?"
+   },
+   "o": [
+    "typeof",
+    "delete",
+    "new",
+    "void"
+   ],
+   "a": 0
+  },
+  {
+   "q": {
+    "ar": "أي نوع مساعد يجعل كل الخصائص اختيارية؟",
+    "en": "Which utility type makes all properties optional?"
+   },
+   "o": [
+    "Required",
+    "Partial",
+    "Readonly",
+    "Pick"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الكلمة التي تتيح استخدام عنصر في ملف آخر؟",
+    "en": "Which keyword makes an item usable in another file?"
+   },
+   "o": [
+    "share",
+    "export",
+    "public",
+    "open"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما نوع دالة async؟",
+    "en": "What does an async function return?"
+   },
+   "o": [
+    "قيمة مباشرة",
+    "Promise",
+    "void دائمًا",
+    "undefined"
+   ],
+   "a": 1
+  }
  ]
 };
