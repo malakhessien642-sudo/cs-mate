@@ -623,7 +623,6 @@ var FILL_TOKENS = {
   php: ["echo", "function", "if", "else", "foreach", "while", "for", "return", "class", "require", "include", "new", "public", "as"],
   cpp: ["cout", "cin", "int", "return", "for", "while", "if", "else", "include", "class", "void", "string", "vector", "double", "bool", "struct", "public", "template"],
   typescript: ["let", "const", "function", "interface", "type", "class", "return", "string", "number", "boolean", "extends", "implements", "readonly", "enum", "export", "public", "private", "async"],
-  flutter: ["void", "final", "var", "class", "return", "if", "else", "for", "while", "extends", "import", "String", "int", "double", "bool", "List", "Widget", "async", "await"],
   sql: ["SELECT", "FROM", "WHERE", "INSERT", "UPDATE", "DELETE", "JOIN", "GROUP BY", "ORDER BY", "VALUES", "INTO", "CREATE", "TABLE", "AND", "OR", "NOT", "AS", "COUNT"]
 };
 function pickFill(cid, i, code) {
