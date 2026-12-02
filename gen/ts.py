@@ -224,5 +224,5 @@ q("أي نوع مساعد يجعل كل الخصائص اختيارية؟","Whic
 q("ما الكلمة التي تتيح استخدام عنصر في ملف آخر؟","Which keyword makes an item usable in another file?",["share","export","public","open"],1)
 q("ما نوع دالة async؟","What does an async function return?",["قيمة مباشرة","Promise","void دائمًا","undefined"],1)
 course = {"id":"typescript","name":{"ar":"تايب سكريبت","en":"TypeScript"},"category":"web","icon":"TS","color":"#3178c6","level":{"ar":"مبتدئ إلى متقدم","en":"Beginner to Advanced"},"description":{"ar":"أضف أنواعًا ثابتة لجافاسكريبت واكتب كودًا أكثر أمانًا ووضوحًا.","en":"Add static types to JavaScript and write safer, clearer code."},"lessons":20}
-video = {"ar":"كورس TypeScript بالعربي (Index Academy، المدرّس غير مؤكد)","en":"TypeScript course in Arabic (Index Academy, instructor unverified)","channel":"Index Academy","url":"https://www.youtube.com/playlist?list=PLDQ11FgmbqQNDkXDd5SScLPqJM5w4Kgjc"}
+video = {"ar":"تعلم TypeScript 2022 (Elzero Web School، أسامة الزيرو)","en":"Learn TypeScript 2022 (Elzero Web School, Osama Elzero)","channel":"Elzero Web School","url":"https://www.youtube.com/playlist?list=PLDoPjvoNmBAy532K9M_fjiAmrJ0gkCyLJ"}
 merge("typescript", course, build_lessons("typescript", L), build_exam(Q), video)

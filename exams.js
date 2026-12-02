@@ -2894,5 +2894,267 @@ window.CSM_EXAMS={
    ],
    "a": 1
   }
+ ],
+ "flutter": [
+  {
+   "q": {
+    "ar": "ما اللغة التي يستخدمها Flutter؟",
+    "en": "Which language does Flutter use?"
+   },
+   "o": [
+    "Java",
+    "Kotlin",
+    "Dart",
+    "Swift"
+   ],
+   "a": 2
+  },
+  {
+   "q": {
+    "ar": "من أين يبدأ برنامج Dart؟",
+    "en": "Where does a Dart program start?"
+   },
+   "o": [
+    "start()",
+    "main()",
+    "run()",
+    "init()"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي كلمة تعرّف قيمة تُحدد مرة واحدة؟",
+    "en": "Which keyword defines a value set only once?"
+   },
+   "o": [
+    "var",
+    "final",
+    "dynamic",
+    "let"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما معنى => في Dart؟",
+    "en": "What does => mean in Dart?"
+   },
+   "o": [
+    "مقارنة",
+    "اختصار لـ return",
+    "تعليق",
+    "حلقة"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "كيف تدرج متغيرًا داخل نص؟",
+    "en": "How do you insert a variable inside a string?"
+   },
+   "o": [
+    "{name}",
+    "$name",
+    "%name",
+    "#name"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي نوع يخزن أزواج مفتاح وقيمة؟",
+    "en": "Which type stores key-value pairs?"
+   },
+   "o": [
+    "List",
+    "Set",
+    "Map",
+    "Tuple"
+   ],
+   "a": 2
+  },
+  {
+   "q": {
+    "ar": "ماذا تعني String? ؟",
+    "en": "What does String? mean?"
+   },
+   "o": [
+    "نص فارغ",
+    "نص يقبل null",
+    "نص ثابت",
+    "نص طويل"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما فائدة العامل ?? ؟",
+    "en": "What is the ?? operator for?"
+   },
+   "o": [
+    "جمع",
+    "قيمة بديلة عند null",
+    "مقارنة",
+    "تعليق"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي دالة تشغل التطبيق؟",
+    "en": "Which function starts the app UI?"
+   },
+   "o": [
+    "runApp",
+    "startApp",
+    "launch",
+    "main2"
+   ],
+   "a": 0
+  },
+  {
+   "q": {
+    "ar": "أي Widget يرتب عناصره أفقيًا؟",
+    "en": "Which Widget lays children horizontally?"
+   },
+   "o": [
+    "Column",
+    "Row",
+    "Stack",
+    "ListView"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي Widget يرتب عناصره عموديًا؟",
+    "en": "Which Widget lays children vertically?"
+   },
+   "o": [
+    "Row",
+    "Column",
+    "Center",
+    "Padding"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الذي يحدّث الواجهة في StatefulWidget؟",
+    "en": "What refreshes the UI in a StatefulWidget?"
+   },
+   "o": [
+    "refresh()",
+    "setState",
+    "update()",
+    "build()"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الأفضل لعرض قائمة طويلة؟",
+    "en": "What is best for a long list?"
+   },
+   "o": [
+    "Column",
+    "ListView.builder",
+    "Row",
+    "Stack"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أين تُسجّل الصور داخل المشروع؟",
+    "en": "Where do you register bundled images?"
+   },
+   "o": [
+    "main.dart",
+    "pubspec.yaml",
+    "android.xml",
+    "readme"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الذي يقرأ نص TextField؟",
+    "en": "What reads a TextField's text?"
+   },
+   "o": [
+    "TextEditingController",
+    "TextReader",
+    "FieldValue",
+    "InputText"
+   ],
+   "a": 0
+  },
+  {
+   "q": {
+    "ar": "أي دالة تنتقل لشاشة جديدة؟",
+    "en": "Which call moves to a new screen?"
+   },
+   "o": [
+    "Navigator.push",
+    "Navigator.go",
+    "Screen.open",
+    "Route.add"
+   ],
+   "a": 0
+  },
+  {
+   "q": {
+    "ar": "ماذا ترجع validator عندما تكون القيمة صحيحة؟",
+    "en": "What does a validator return when the value is valid?"
+   },
+   "o": [
+    "true",
+    "null",
+    "''",
+    "0"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الكلمة التي تنتظر نتيجة Future؟",
+    "en": "Which keyword waits for a Future's result?"
+   },
+   "o": [
+    "wait",
+    "await",
+    "then فقط",
+    "pause"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي كلمة تخبر Provider أن البيانات تغيرت؟",
+    "en": "What tells Provider the data changed?"
+   },
+   "o": [
+    "refresh",
+    "notifyListeners",
+    "setState",
+    "emit"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي أمر يبني حزمة Android للمتجر؟",
+    "en": "Which command builds an Android bundle for the store?"
+   },
+   "o": [
+    "flutter run",
+    "flutter build appbundle",
+    "flutter doctor",
+    "flutter clean"
+   ],
+   "a": 1
+  }
  ]
 };
