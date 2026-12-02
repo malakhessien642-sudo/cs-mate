@@ -159,8 +159,11 @@ function onUser(u) {
         var remote = snap.exists() ? normalize(snap.data().state) : normalize({});
         state = merge(remote, state);
         wr(KEY.state, state);
+        var prof = snap.exists() && snap.data().profile ? snap.data().profile : {};
+        if (prof.certName) wr("csmate_certname", prof.certName);
+        if (prof.certPhoto) wr("csmate_certphoto", prof.certPhoto);
         return cloudWrite(f, false);
-      });
+      }).then(function () { cloudSaveProfile(); });
     }).then(function () { route(); }).catch(function (e) { cloudOk = false; var m = niceError(e); if (m) toast(m); });
   } else { route(); }
 }
@@ -175,6 +178,13 @@ function cloudSave() {
   saveTimer = setTimeout(function () {
     getFb().then(function (f) { return cloudWrite(f, false); }).then(function () { cloudOk = true; }).catch(function (e) { cloudOk = false; var m = niceError(e); if (m) toast(m); });
   }, 700);
+}
+
+function cloudSaveProfile() {
+  if (!user) return;
+  getFb().then(function (f) {
+    return f.F.setDoc(f.F.doc(f.db, "csmate_users", user.uid), { profile: { certName: rd("csmate_certname", ""), certPhoto: rd("csmate_certphoto", "") } }, { merge: true });
+  }).catch(function (e) { cloudOk = false; var m = niceError(e); if (m) toast(m); });
 }
 
 /* ---------- auth modal ---------- */
@@ -543,19 +553,19 @@ function openCert(cid) {
       '<label class="csm-field"><span>' + esc(t("certPhoto")) + '</span><input id="certPh" type="file" accept="image/*"></label>' + (photoUrl ? '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><img src="' + photoUrl + '" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"><button class="csm-btn" id="certPhRm" type="button">' + esc(t("certPhotoRm")) + "</button></div>" : "") +
       '<div class="csm-actions"><button class="csm-btn pri" id="certGo" type="button">' + esc(t("certMake")) + '</button><button class="csm-btn" id="certX" type="button">' + esc(t("certClose")) + "</button></div></div>";
     $("#certX").onclick = close;
-    if ($("#certPhRm")) $("#certPhRm").onclick = function () { photoUrl = ""; wr("csmate_certphoto", ""); ask(); };
+    if ($("#certPhRm")) $("#certPhRm").onclick = function () { photoUrl = ""; wr("csmate_certphoto", ""); cloudSaveProfile(); ask(); };
     $("#certPh").onchange = function () {
       var f = this.files && this.files[0]; if (!f) return;
       var rdr = new FileReader(); rdr.onload = function () {
         var im = new Image(); im.onload = function () {
           var c2 = document.createElement("canvas"), n = 320, sc = Math.max(n / im.width, n / im.height); c2.width = n; c2.height = n;
           c2.getContext("2d").drawImage(im, (n - im.width * sc) / 2, (n - im.height * sc) / 2, im.width * sc, im.height * sc);
-          photoUrl = c2.toDataURL("image/jpeg", 0.85); wr("csmate_certphoto", photoUrl);
+          photoUrl = c2.toDataURL("image/jpeg", 0.85); wr("csmate_certphoto", photoUrl); cloudSaveProfile();
           var nv = $("#certNm").value; saved = nv.trim() || saved; ask();
         }; im.src = rdr.result;
       }; rdr.readAsDataURL(f);
     };
-    $("#certGo").onclick = function () { var v = $("#certNm").value.trim(); if (!v) { $("#certNm").focus(); return; } saved = v; wr("csmate_certname", v); view(v); };
+    $("#certGo").onclick = function () { var v = $("#certNm").value.trim(); if (!v) { $("#certNm").focus(); return; } saved = v; wr("csmate_certname", v); cloudSaveProfile(); view(v); };
   }
   function view(name) {
     var imgP = photoUrl ? new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = photoUrl; }) : Promise.resolve(null);
