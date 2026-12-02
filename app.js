@@ -16,7 +16,7 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function
 var T = {
   ar: {
     navHome: "الرئيسية", navCourses: "لغات البرمجة", navRoadmap: "خطة التعلم", navAbout: "عن المنصة",
-    founderLine: "مؤسسة المنصة: ملك حسين", heroBadge: "رحلتك إلى عالم البرمجة تبدأ هنا", heroTitle1: "فكّر بالكود.", heroTitle2: "وابنِ مستقبلك.",
+    heroBadge: "رحلتك إلى عالم البرمجة تبدأ هنا", heroTitle1: "فكّر بالكود.", heroTitle2: "وابنِ مستقبلك.",
     heroDesc: "تعلّم البرمجة من الصفر من خلال دروس مفصلة، وأمثلة عملية، واختبارات قصيرة تساعدك على بناء مهاراتك خطوة بخطوة.",
     heroStart: "ابدأ رحلتك البرمجية", heroExplore: "استكشف خطة التعلم",
     coursesTitle: "استكشف لغات البرمجة", coursesDesc: "اختر مسارك، وتعلّم من الأساسيات إلى الموضوعات المتقدمة.",
@@ -44,7 +44,7 @@ var T = {
   },
   en: {
     navHome: "Home", navCourses: "Programming", navRoadmap: "Learning Roadmap", navAbout: "About",
-    founderLine: "Founded by Malak Hussein", heroBadge: "Your coding journey starts here", heroTitle1: "Think in code.", heroTitle2: "Build your future.",
+    heroBadge: "Your coding journey starts here", heroTitle1: "Think in code.", heroTitle2: "Build your future.",
     heroDesc: "Learn programming from scratch with detailed lessons, practical examples, and short quizzes that build your skills step by step.",
     heroStart: "Start your coding journey", heroExplore: "Explore the roadmap",
     coursesTitle: "Explore programming languages", coursesDesc: "Choose your path and learn from the basics to advanced topics.",
