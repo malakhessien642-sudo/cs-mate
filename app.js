@@ -418,8 +418,8 @@ T.ar.fillTitle = "أكمل الكود الناقص"; T.ar.fillCheck = "تحقق"
 T.en.playTitle = "Try the code yourself"; T.en.playRun = "Run"; T.en.playReset = "Reset"; T.en.playOut = "Output";
 T.en.fillTitle = "Complete the missing code"; T.en.fillCheck = "Check"; T.en.fillHint = "Hint"; T.en.fillOk = "Correct! Well done"; T.en.fillBad = "Not quite, try again"; T.en.fillHintPre = "The missing word starts with";
 T.ar.statsTitle = "إحصائيات المنصة"; T.ar.stVisitors = "زيارة للمنصة"; T.ar.stToday = "زيارة اليوم"; T.ar.stUsers = "حساب مسجل"; T.ar.stWait = "جاري تحميل الأرقام...";
-T.ar.certPromoTitle = "أنهِ المسار واحصل على شهادة"; T.ar.certPromoDesc = "كل مسار ينتهي باختبار نهائي. اجتزه بنسبة 70% أو أكثر وتحصل على شهادة إتمام باسمك، جاهزة للتحميل أو الطباعة. هكذا تبدو:"; T.ar.certPromoBtn = "ابدأ مسارك الآن";
-T.en.certPromoTitle = "Finish a track, earn a certificate"; T.en.certPromoDesc = "Every track ends with a final exam. Pass it with 70% or more and get a completion certificate with your name, ready to download or print. This is how it looks:"; T.en.certPromoBtn = "Start your track now";
+T.ar.certPromoTitle = "أنهِ المسار واحصل على شهادة"; T.ar.certPromoDesc = "كل مسار ينتهي باختبار نهائي. اجتزه بنسبة 70% أو أكثر وتحصل على شهادة إتمام باسمك، جاهزة للتحميل أو الطباعة. ويمكنك إضافة صورتك الشخصية لتظهر على الشهادة. هكذا تبدو:"; T.ar.certPromoBtn = "ابدأ مسارك الآن";
+T.en.certPromoTitle = "Finish a track, earn a certificate"; T.en.certPromoDesc = "Every track ends with a final exam. Pass it with 70% or more and get a completion certificate with your name, ready to download or print. You can also add your own photo so it appears on the certificate. This is how it looks:"; T.en.certPromoBtn = "Start your track now";
 T.en.statsTitle = "Platform stats"; T.en.stVisitors = "total visits"; T.en.stToday = "visits today"; T.en.stUsers = "registered accounts"; T.en.stWait = "Loading numbers...";
 T.en.vidTitle = "Watch on YouTube"; T.en.vidDesc = "Hand-picked YouTube tutorials for this track."; T.en.vidWatch = "Watch on YouTube";
 function localDate() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
@@ -559,7 +559,12 @@ function renderCertPreview() {
   loadFonts().then(function () {
     try {
       var name = lang === "ar" ? "اسم الطالب" : "Student Name";
-      var cv = drawCert("python", name, null, { pct: 100, date: "2026-01-01" });
+      var av = document.createElement("canvas"); av.width = 320; av.height = 320;
+      var a = av.getContext("2d"), ag = a.createLinearGradient(0, 0, 320, 320); ag.addColorStop(0, "#3b3f7a"); ag.addColorStop(1, "#1c2050");
+      a.fillStyle = ag; a.fillRect(0, 0, 320, 320); a.fillStyle = "#aeb4d6";
+      a.beginPath(); a.arc(160, 125, 58, 0, Math.PI * 2); a.fill();
+      a.beginPath(); a.ellipse(160, 300, 105, 85, 0, 0, Math.PI * 2); a.fill();
+      var cv = drawCert("python", name, av, { pct: 100, date: "2026-01-01" });
       img.src = cv.toDataURL("image/png");
     } catch (e) {}
   });
