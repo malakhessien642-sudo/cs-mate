@@ -649,7 +649,7 @@ function runPlayground(cid, ta, fr) {
     'var o=document.getElementById("o");function s(x){if(typeof x==="string")return x;if(x===undefined)return "undefined";try{return JSON.stringify(x)}catch(e){return String(x)}}' +
     'function p(){o.textContent+=[].slice.call(arguments).map(s).join(" ")+"\\n"}' +
     'console.log=p;console.error=p;console.warn=p;window.onerror=function(m){o.textContent+="Error: "+m+"\\n"};' +
-    "try{" + safe + "}catch(e){o.textContent+=\"Error: \"+e.message+\"\\n\"}" +
+    "try{\\n" + safe + "\\n}catch(e){o.textContent+=\"Error: \"+e.message+\"\\n\"}" +
     "</scr" + "ipt>";
 }
 function bindInteractive(cid, i, l) {
