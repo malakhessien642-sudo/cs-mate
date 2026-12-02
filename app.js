@@ -162,6 +162,7 @@ function onUser(u) {
         var prof = snap.exists() && snap.data().profile ? snap.data().profile : {};
         if (prof.certName) wr("csmate_certname", prof.certName);
         if (prof.certPhoto) wr("csmate_certphoto", prof.certPhoto);
+        countSignup(f, !snap.exists());
         return cloudWrite(f, false);
       }).then(function () { cloudSaveProfile(); });
     }).then(function () { route(); }).catch(function (e) { cloudOk = false; var m = niceError(e); if (m) toast(m); });
@@ -337,7 +338,7 @@ function viewLesson(cid, i) {
     '<section class="csm-card"><h2>' + esc(t("example")) + '</h2><pre class="csm-code" id="code">' + esc(l.code) + '</pre><button class="csm-btn" type="button" id="copyBtn">' + esc(t("copy")) + "</button>" +
     (notes.length ? '<h2 style="margin-top:18px">' + esc(t("codeNotes")) + "</h2><ul>" + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" : "") + "</section>" +
     (mist.length ? '<section class="csm-card"><h2>' + esc(t("mistakes")) + "</h2><ul>" + mist.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></section>" : "") +
-    '<section class="csm-card"><h2>' + esc(t("exercise")) + "</h2><p>" + esc(tx(l.exercise)) + "</p></section>" +
+    '<section class="csm-card"><h2>' + esc(t("exercise")) + "</h2><p>" + esc(tx(l.exercise)) + "</p></section>" + interactiveHtml(cid, i, l) +
     '<section class="csm-card"><h2>' + esc(t("summary")) + "</h2><p>" + esc(tx(l.summary)) + "</p></section>" +
     (qs.length ? '<section class="csm-card" id="quizBox"><h2>' + esc(t("quiz")) + (best ? " (" + best.s + "/" + best.t + ")" : "") + "</h2>" +
       qs.map(function (q, qi) {
@@ -350,7 +351,7 @@ function viewLesson(cid, i) {
     '<div class="csm-actions"><a class="csm-btn' + (i === 0 ? " off" : "") + '" href="#lesson/' + cid + "/" + (i - 1) + '">&larr; ' + esc(t("prev")) + "</a>" +
     '<a class="csm-btn' + (i === ls.length - 1 ? " off" : "") + '" href="#lesson/' + cid + "/" + (i + 1) + '">' + esc(t("next")) + " &rarr;</a></div></div>";
   $("#appView").innerHTML = html;
-  bindGuest(); window.scrollTo(0, 0);
+  bindGuest(); bindInteractive(cid, i, l); window.scrollTo(0, 0);
   $("#copyBtn").onclick = function () {
     var txt = l.code, ok = function () { toast(t("copied")); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
@@ -412,6 +413,12 @@ T.en.examPass = "Congratulations! You passed the exam"; T.en.examFail = "You hav
 T.en.certBtn = "Your certificate"; T.en.certName = "Type your name as it should appear on the certificate"; T.en.certMake = "Create certificate"; T.en.certDl = "Download certificate (image)"; T.en.certPrint = "Print / Save as PDF"; T.en.certClose = "Close"; T.en.certEdit = "Change name";
 T.en.scoreWord = "Score"; T.en.certPhoto = "Add your profile photo (optional)"; T.en.certPhotoRm = "Remove photo";
 T.ar.vidTitle = "شاهد على يوتيوب"; T.ar.vidDesc = "شروحات مختارة لهذا المسار على يوتيوب."; T.ar.vidWatch = "شاهد على يوتيوب";
+T.ar.playTitle = "جرّب الكود بنفسك"; T.ar.playRun = "تشغيل"; T.ar.playReset = "إعادة"; T.ar.playOut = "الناتج";
+T.ar.fillTitle = "أكمل الكود الناقص"; T.ar.fillCheck = "تحقق"; T.ar.fillHint = "تلميح"; T.ar.fillOk = "صحيح! أحسنت"; T.ar.fillBad = "غير صحيح، حاول مرة أخرى"; T.ar.fillHintPre = "الكلمة الناقصة تبدأ بـ";
+T.en.playTitle = "Try the code yourself"; T.en.playRun = "Run"; T.en.playReset = "Reset"; T.en.playOut = "Output";
+T.en.fillTitle = "Complete the missing code"; T.en.fillCheck = "Check"; T.en.fillHint = "Hint"; T.en.fillOk = "Correct! Well done"; T.en.fillBad = "Not quite, try again"; T.en.fillHintPre = "The missing word starts with";
+T.ar.statsTitle = "إحصائيات المنصة"; T.ar.stVisitors = "زيارة للمنصة"; T.ar.stToday = "زيارة اليوم"; T.ar.stUsers = "حساب مسجل"; T.ar.stWait = "جاري تحميل الأرقام...";
+T.en.statsTitle = "Platform stats"; T.en.stVisitors = "total visits"; T.en.stToday = "visits today"; T.en.stUsers = "registered accounts"; T.en.stWait = "Loading numbers...";
 T.en.vidTitle = "Watch on YouTube"; T.en.vidDesc = "Hand-picked YouTube tutorials for this track."; T.en.vidWatch = "Watch on YouTube";
 function localDate() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
 function allDone(cid) { var n = (LESSONS[cid] || []).length; return n > 0 && doneCount(cid) >= n; }
@@ -589,6 +596,122 @@ function videosHtml(cid) {
   }).join("") + "</div></section>";
 }
 
+/* ---------- interactive exercises ---------- */
+var WEB_RUN = { html: 1, css: 1, javascript: 1 };
+var FILL_TOKENS = {
+  python: ["print", "def", "return", "for", "while", "if", "else", "import", "class", "len", "range", "with", "lambda", "try", "except", "input", "open", "append", "in"],
+  java: ["public", "static", "void", "class", "new", "return", "int", "String", "System.out.println", "import", "for", "while", "if", "else", "boolean", "double"],
+  csharp: ["using", "public", "static", "void", "class", "Console.WriteLine", "int", "string", "return", "new", "if", "else", "for", "foreach", "while", "var"],
+  php: ["echo", "function", "if", "else", "foreach", "while", "for", "return", "class", "require", "include", "new", "public", "as"],
+  sql: ["SELECT", "FROM", "WHERE", "INSERT", "UPDATE", "DELETE", "JOIN", "GROUP BY", "ORDER BY", "VALUES", "INTO", "CREATE", "TABLE", "AND", "OR", "NOT", "AS", "COUNT"]
+};
+function pickFill(cid, i, code) {
+  var toks = FILL_TOKENS[cid]; if (!toks) return null;
+  var seed = i * 7 + 3;
+  for (var k = 0; k < toks.length; k++) {
+    var tk = toks[(k + seed) % toks.length];
+    var re = new RegExp("(^|[^\\w$.])" + tk.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w$])");
+    var m = re.exec(code);
+    if (m) return { token: tk, idx: m.index + m[1].length };
+  }
+  return null;
+}
+function interactiveHtml(cid, i, l) {
+  if (!l.code) return "";
+  if (WEB_RUN[cid]) {
+    return '<section class="csm-card csm-play"><h2>&#9654; ' + esc(t("playTitle")) + "</h2>" +
+      '<textarea id="playCode" dir="ltr" spellcheck="false">' + esc(l.code) + "</textarea>" +
+      '<div class="csm-actions"><button class="csm-btn pri" type="button" id="playRun">&#9654; ' + esc(t("playRun")) + '</button><button class="csm-btn" type="button" id="playReset">' + esc(t("playReset")) + "</button></div>" +
+      '<h2 style="margin-top:12px">' + esc(t("playOut")) + '</h2><iframe id="playFrame" class="csm-play-frame" sandbox="allow-scripts" title="playground"></iframe></section>';
+  }
+  var f = pickFill(cid, i, l.code);
+  if (!f) return "";
+  return '<section class="csm-card csm-play"><h2>&#9998; ' + esc(t("fillTitle")) + "</h2>" +
+    '<pre class="csm-code csm-fill" dir="ltr">' + esc(l.code.slice(0, f.idx)) + '<input id="fillIn" class="csm-fill-in" size="' + Math.max(4, f.token.length + 1) + '" autocomplete="off" autocapitalize="off" spellcheck="false">' + esc(l.code.slice(f.idx + f.token.length)) + "</pre>" +
+    '<div class="csm-msg" id="fillMsg"></div>' +
+    '<div class="csm-actions"><button class="csm-btn pri" type="button" id="fillGo">' + esc(t("fillCheck")) + '</button><button class="csm-btn" type="button" id="fillHint">' + esc(t("fillHint")) + "</button></div></section>";
+}
+function runPlayground(cid, ta, fr) {
+  var code = ta.value;
+  if (cid === "html") { fr.srcdoc = code; return; }
+  if (cid === "css") {
+    fr.srcdoc = '<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>' + code + "</style></head><body>" +
+      "<h1>عنوان رئيسي</h1><h2>عنوان فرعي</h2><p>فقرة نصية فيها <a href=\"#\">رابط</a> لتجربة التنسيق عليه.</p>" +
+      '<div class="hero card box"><strong>صندوق تجريبي</strong><p>محتوى داخل الصندوق.</p></div>' +
+      "<button>زر</button> <input placeholder=\"حقل إدخال\">" +
+      "<ul><li>عنصر أول</li><li>عنصر ثاني</li></ul>" +
+      '<table border="1"><tr><th>اسم</th><th>قيمة</th></tr><tr><td>أ</td><td>1</td></tr></table>' +
+      "</body></html>";
+    return;
+  }
+  var safe = code.replace(/<\/script/gi, "<\\/script");
+  fr.srcdoc = '<!DOCTYPE html><meta charset="utf-8"><pre id="o" style="font:13px/1.7 monospace;margin:8px;white-space:pre-wrap;direction:ltr;text-align:left"></pre><scr' + 'ipt>' +
+    'var o=document.getElementById("o");function s(x){if(typeof x==="string")return x;if(x===undefined)return "undefined";try{return JSON.stringify(x)}catch(e){return String(x)}}' +
+    'function p(){o.textContent+=[].slice.call(arguments).map(s).join(" ")+"\\n"}' +
+    'console.log=p;console.error=p;console.warn=p;window.onerror=function(m){o.textContent+="Error: "+m+"\\n"};' +
+    "try{" + safe + "}catch(e){o.textContent+=\"Error: \"+e.message+\"\\n\"}" +
+    "</scr" + "ipt>";
+}
+function bindInteractive(cid, i, l) {
+  if (!l.code) return;
+  if (WEB_RUN[cid]) {
+    var ta = $("#playCode"), fr = $("#playFrame"); if (!ta || !fr) return;
+    $("#playRun").onclick = function () { runPlayground(cid, ta, fr); };
+    $("#playReset").onclick = function () { ta.value = l.code; runPlayground(cid, ta, fr); };
+    runPlayground(cid, ta, fr);
+    return;
+  }
+  var fi = $("#fillIn"); if (!fi) return;
+  var f = pickFill(cid, i, l.code); if (!f) return;
+  var ci = cid === "sql";
+  $("#fillGo").onclick = function () {
+    var v = fi.value.trim(), ok = ci ? v.toUpperCase() === f.token.toUpperCase() : v === f.token;
+    var msg = $("#fillMsg");
+    if (!v) { msg.textContent = t("fillBad"); msg.className = "csm-msg err"; return; }
+    msg.textContent = ok ? t("fillOk") : t("fillBad");
+    msg.className = "csm-msg " + (ok ? "ok" : "err");
+    fi.classList.toggle("good", ok);
+    if (ok) fi.disabled = true;
+  };
+  fi.addEventListener("keydown", function (e) { if (e.key === "Enter") $("#fillGo").click(); });
+  $("#fillHint").onclick = function () {
+    var msg = $("#fillMsg");
+    msg.textContent = t("fillHintPre") + " \"" + f.token[0] + "\" (" + f.token.length + ")";
+    msg.className = "csm-msg";
+    fi.focus();
+  };
+}
+
+/* ---------- visit + signup counters ---------- */
+function countVisit() {
+  if (!cfgOk()) return;
+  try { if (sessionStorage.getItem("csmate_counted")) return; sessionStorage.setItem("csmate_counted", "1"); } catch (e) {}
+  getFb().then(function (f) {
+    var day = localDate();
+    return Promise.all([
+      f.F.setDoc(f.F.doc(f.db, "metrics", "visitors"), { total: f.F.increment(1) }, { merge: true }),
+      f.F.setDoc(f.F.doc(f.db, "metrics", "day-" + day), { visits: f.F.increment(1), date: day }, { merge: true })
+    ]);
+  }).catch(function () {});
+}
+function countSignup(f, isNew) {
+  if (!isNew) return;
+  f.F.setDoc(f.F.doc(f.db, "metrics", "users"), { total: f.F.increment(1) }, { merge: true }).catch(function () {});
+}
+function viewStats() {
+  show("app"); window.scrollTo(0, 0);
+  $("#appView").innerHTML = '<div class="csm-wrap"><div class="csm-head"><h1>' + esc(t("statsTitle")) + '</h1></div>' +
+    '<section class="csm-card"><div class="csm-stats" id="statsBox" style="display:flex;gap:24px;flex-wrap:wrap"><p>' + esc(t("stWait")) + "</p></div></section></div>";
+  getFb().then(function (f) {
+    var d = function (n) { return f.F.getDoc(f.F.doc(f.db, "metrics", n)).then(function (s) { return s.exists() ? s.data() : {}; }); };
+    return Promise.all([d("visitors"), d("day-" + localDate()), d("users")]);
+  }).then(function (r) {
+    var box = $("#statsBox"); if (!box) return;
+    function stat(n, label) { return '<div class="csm-stat"><b>' + (n || 0) + "</b><span>" + esc(label) + "</span></div>"; }
+    box.innerHTML = stat(r[0].total, t("stVisitors")) + stat(r[1].visits, t("stToday")) + stat(r[2].total, t("stUsers"));
+  }).catch(function () { var box = $("#statsBox"); if (box) box.innerHTML = "<p>" + esc(t("err_gen")) + "</p>"; });
+}
+
 /* ---------- routing ---------- */
 function route() {
   var h = (location.hash || "#home").replace(/^#/, ""), p = h.split("/");
@@ -597,6 +720,7 @@ function route() {
   if (p[0] === "lesson") return viewLesson(p[1], Number(p[2]) || 0);
   if (p[0] === "exam") return viewExam(p[1]);
   if (p[0] === "account") return viewAccount();
+  if (p[0] === "stats") return viewStats();
   show("home"); renderCourses();
   var target = document.getElementById(p[0] || "home");
   if (target && ["home", "courses", "roadmap", "about"].indexOf(p[0] || "home") > -1) {
@@ -629,4 +753,5 @@ applyStatic();
 route();
 /* start Firebase quietly so a returning student is recognized */
 if (cfgOk()) getFb().catch(function () {});
+countVisit();
 })();
