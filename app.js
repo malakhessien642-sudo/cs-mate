@@ -621,6 +621,7 @@ var FILL_TOKENS = {
   java: ["public", "static", "void", "class", "new", "return", "int", "String", "System.out.println", "import", "for", "while", "if", "else", "boolean", "double"],
   csharp: ["using", "public", "static", "void", "class", "Console.WriteLine", "int", "string", "return", "new", "if", "else", "for", "foreach", "while", "var"],
   php: ["echo", "function", "if", "else", "foreach", "while", "for", "return", "class", "require", "include", "new", "public", "as"],
+  cpp: ["cout", "cin", "int", "return", "for", "while", "if", "else", "include", "class", "void", "string", "vector", "double", "bool", "struct", "public", "template"],
   sql: ["SELECT", "FROM", "WHERE", "INSERT", "UPDATE", "DELETE", "JOIN", "GROUP BY", "ORDER BY", "VALUES", "INTO", "CREATE", "TABLE", "AND", "OR", "NOT", "AS", "COUNT"]
 };
 function pickFill(cid, i, code) {

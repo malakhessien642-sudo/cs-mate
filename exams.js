@@ -2370,5 +2370,267 @@ window.CSM_EXAMS={
    ],
    "a": 0
   }
+ ],
+ "cpp": [
+  {
+   "q": {
+    "ar": "أي دالة يبدأ منها تنفيذ برنامج C++؟",
+    "en": "Which function does a C++ program start from?"
+   },
+   "o": [
+    "start",
+    "main",
+    "run",
+    "init"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي نوع يخزن عددًا عشريًا؟",
+    "en": "Which type stores a decimal number?"
+   },
+   "o": [
+    "int",
+    "char",
+    "double",
+    "bool"
+   ],
+   "a": 2
+  },
+  {
+   "q": {
+    "ar": "ما ناتج 17 / 5 بالأعداد الصحيحة؟",
+    "en": "What is 17 / 5 with integers?"
+   },
+   "o": [
+    "3",
+    "3.4",
+    "4",
+    "2"
+   ],
+   "a": 0
+  },
+  {
+   "q": {
+    "ar": "ما ناتج 17 % 5؟",
+    "en": "What is 17 % 5?"
+   },
+   "o": [
+    "3",
+    "2",
+    "1",
+    "5"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي أداة تقرأ من لوحة المفاتيح؟",
+    "en": "Which object reads from the keyboard?"
+   },
+   "o": [
+    "cout",
+    "cin",
+    "print",
+    "read"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الذي يقرأ سطرًا كاملًا بمسافاته؟",
+    "en": "What reads a whole line with spaces?"
+   },
+   "o": [
+    "cin >>",
+    "getline",
+    "scanf",
+    "read"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ماذا يحدث إذا نسيت break في case؟",
+    "en": "What happens if you forget break in a case?"
+   },
+   "o": [
+    "خطأ ترجمة",
+    "تكمل الحالة التالية",
+    "يتوقف البرنامج",
+    "لا شيء"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي حلقة تنفذ مرة واحدة على الأقل؟",
+    "en": "Which loop runs at least once?"
+   },
+   "o": [
+    "for",
+    "while",
+    "do while",
+    "foreach"
+   ],
+   "a": 2
+  },
+  {
+   "q": {
+    "ar": "ما فهرس أول عنصر في المصفوفة؟",
+    "en": "What is the index of the first array element?"
+   },
+   "o": [
+    "1",
+    "0",
+    "-1",
+    "depends"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي دالة ترجع عدد حروف string؟",
+    "en": "Which method returns the length of a string?"
+   },
+   "o": [
+    "size2",
+    "length",
+    "count",
+    "len"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "كيف تضيف عنصرًا لنهاية vector؟",
+    "en": "How do you add an element to the end of a vector?"
+   },
+   "o": [
+    "add",
+    "insert_end",
+    "push_back",
+    "append"
+   ],
+   "a": 2
+  },
+  {
+   "q": {
+    "ar": "ماذا يعطي العامل & أمام متغير؟",
+    "en": "What does & in front of a variable give?"
+   },
+   "o": [
+    "قيمته",
+    "عنوانه",
+    "حجمه",
+    "نوعه"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما معنى nullptr؟",
+    "en": "What does nullptr mean?"
+   },
+   "o": [
+    "مؤشر صفري رقمي",
+    "مؤشر لا يشير لشيء",
+    "مصفوفة فارغة",
+    "نص فارغ"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما فائدة تمرير معامل بالمرجع int& ؟",
+    "en": "What is the use of passing a parameter as int& ?"
+   },
+   "o": [
+    "تسريع الترجمة",
+    "تعديل المتغير الأصلي",
+    "حذف المتغير",
+    "جعله ثابتًا"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "كيف تصل لحقل داخل struct؟",
+    "en": "How do you access a field inside a struct?"
+   },
+   "o": [
+    "s->x فقط",
+    "s.x",
+    "s::x",
+    "s[x]"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما معنى private داخل class؟",
+    "en": "What does private mean inside a class?"
+   },
+   "o": [
+    "متاح للجميع",
+    "متاح داخل الصنف فقط",
+    "للقراءة فقط",
+    "محذوف"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما اسم دالة تعمل تلقائيًا عند إنشاء كائن؟",
+    "en": "What runs automatically when an object is created?"
+   },
+   "o": [
+    "destructor",
+    "constructor",
+    "main",
+    "template"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الكلمة المستخدمة لتفعيل تعدد الأشكال في الأب؟",
+    "en": "Which keyword enables polymorphism in the parent?"
+   },
+   "o": [
+    "static",
+    "virtual",
+    "final",
+    "inline"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "ما الكلمة المستخدمة لتعريف دالة عامة لأي نوع؟",
+    "en": "Which keyword defines a function generic over types?"
+   },
+   "o": [
+    "generic",
+    "template",
+    "typename فقط",
+    "any"
+   ],
+   "a": 1
+  },
+  {
+   "q": {
+    "ar": "أي دالة STL ترتب عناصر vector؟",
+    "en": "Which STL function sorts a vector?"
+   },
+   "o": [
+    "order",
+    "arrange",
+    "sort",
+    "rank"
+   ],
+   "a": 2
+  }
  ]
 };

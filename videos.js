@@ -1,4 +1,5 @@
 window.CSM_VIDEOS = {
+  cpp: [{ title: { ar: "كورس C++ بالعربي (المدرّس غير مؤكد)", en: "C++ course in Arabic (instructor unverified)" }, channel: "Arabic C++ playlist", url: "https://www.youtube.com/playlist?list=PLMYF6NkLrdN9aV_DZuHoQeSxvkIUZz-mN" }],
   python: [{ title: { ar: "شرح بايثون كامل (Elzero Web School)", en: "Python full course (Elzero Web School)" }, channel: "Elzero Web School", url: "https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs" }],
   sql: [{ title: { ar: "أساسيات MySQL (Elzero Web School)", en: "MySQL essentials (Elzero Web School)" }, channel: "Elzero Web School", url: "https://www.youtube.com/playlist?list=PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9" }],
   php: [{ title: { ar: "PHP Bootcamp 2022 (Elzero Web School)", en: "PHP Bootcamp 2022 (Elzero Web School)" }, channel: "Elzero Web School", url: "https://www.youtube.com/playlist?list=PLDoPjvoNmBAy41u35AqJUrI-H83DObUDq" }],
