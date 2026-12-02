@@ -332,7 +332,7 @@ function viewLesson(cid, i) {
     (qs.length ? '<section class="csm-card" id="quizBox"><h2>' + esc(t("quiz")) + (best ? " (" + best.s + "/" + best.t + ")" : "") + "</h2>" +
       qs.map(function (q, qi) {
         return '<div class="csm-q"><b>' + esc(q.text).replace(/\n/g, "<br>") + "</b>" + q.opts.map(function (o, oi) {
-          return '<label class="csm-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(o) + "</span></label>";
+          return '<label class="csm-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span dir="auto">' + esc(o) + "</span></label>";
         }).join("") + "</div>";
       }).join("") + '<div class="csm-msg" id="qMsg"></div><button class="csm-btn pri" type="button" id="qCheck">' + esc(t("check")) + "</button></section>" : "") +
     '<div class="csm-actions"><button class="csm-btn' + (done ? " ok" : " pri") + '" type="button" id="doneBtn">' + (done ? "&#10003; " + esc(t("done")) : esc(t("markDone"))) + "</button>" +
@@ -409,6 +409,13 @@ function passed(cid) { return !!(state.exam && state.exam[cid] && state.exam[cid
 function certHash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(16).toUpperCase().padStart(8, "0"); }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 function buildExam(cid) {
+  var bank = window.CSM_EXAMS && window.CSM_EXAMS[cid];
+  if (bank && bank.length >= EXAM_N) {
+    return shuffle(bank.slice()).slice(0, EXAM_N).map(function (q) {
+      var texts = q.o.map(function (o) { return typeof o === "string" ? o : (o[lang] || o.en); }), correct = texts[q.a], opts = shuffle(texts.slice());
+      return { text: q.q[lang] || q.q.en, opts: opts, ans: opts.indexOf(correct) };
+    });
+  }
   var idx = shuffle((LESSONS[cid] || []).map(function (l, i) { return i; })), out = [];
   for (var k = 0; k < idx.length && out.length < EXAM_N; k++) {
     var qs = makeQuiz(cid, idx[k]); if (!qs.length) continue;
@@ -427,7 +434,7 @@ function viewExam(cid) {
   $("#appView").innerHTML = '<div class="csm-wrap">' + back + '<div class="csm-head"><h1>' + esc(t("examTitle")) + ' <bdi dir="ltr">' + esc(tx(c.name)) + "</bdi></h1><p>" + esc(t("examIntro")) + "</p></div>" +
     '<section class="csm-card">' + qs.map(function (q, qi) {
       return '<div class="csm-q"><p style="font-weight:700;white-space:pre-line">' + (qi + 1) + ". " + esc(q.text) + "</p>" + q.opts.map(function (o, oi) {
-        return '<label class="csm-opt"><input type="radio" name="x' + qi + '" value="' + oi + '"><span>' + esc(o) + "</span></label>";
+        return '<label class="csm-opt"><input type="radio" name="x' + qi + '" value="' + oi + '"><span dir="auto">' + esc(o) + "</span></label>";
       }).join("") + "</div>";
     }).join("") + '<div class="csm-msg" id="xMsg"></div><div class="csm-actions"><button class="csm-btn pri" type="button" id="xGo">' + esc(t("examSubmit")) + '</button></div></section><div id="xRes"></div></div>';
   $("#xGo").onclick = function () {
