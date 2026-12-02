@@ -694,6 +694,20 @@ function countVisit() {
       f.F.setDoc(f.F.doc(f.db, "metrics", "day-" + day), { visits: f.F.increment(1), date: day }, { merge: true })
     ]);
   }).catch(function () {});
+  pingVisit();
+}
+function pingVisit() {
+  var cfg = window.CSM_NOTIFY;
+  if (!cfg || !cfg.key || !cfg.phone) return;
+  try {
+    var now = Date.now(), log = rd("csmate_pinglog", []);
+    log = log.filter(function (x) { return now - x < 86400000; });
+    if (log.length >= 3) return;
+    log.push(now); wr("csmate_pinglog", log);
+    var text = cfg.text || "A new visitor just opened CS MATE";
+    var u = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(cfg.phone) + "&text=" + encodeURIComponent(text) + "&apikey=" + encodeURIComponent(cfg.key);
+    fetch(u, { mode: "no-cors" }).catch(function () {});
+  } catch (e) {}
 }
 function countSignup(f, isNew) {
   if (!isNew) return;
