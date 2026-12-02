@@ -718,7 +718,7 @@ function viewStats() {
   $("#appView").innerHTML = '<div class="csm-wrap"><div class="csm-head"><h1>' + esc(t("statsTitle")) + '</h1></div>' +
     '<section class="csm-card"><div class="csm-stats" id="statsBox" style="display:flex;gap:24px;flex-wrap:wrap"><p>' + esc(t("stWait")) + "</p></div></section></div>";
   getFb().then(function (f) {
-    var d = function (n) { return f.F.getDoc(f.F.doc(f.db, "metrics", n)).then(function (s) { return s.exists() ? s.data() : {}; }); };
+    var d = function (n) { return (f.F.getDocFromServer || f.F.getDoc)(f.F.doc(f.db, "metrics", n)).then(function (s) { return s.exists() ? s.data() : {}; }); };
     return Promise.all([d("visitors"), d("day-" + localDate()), d("users")]);
   }).then(function (r) {
     var box = $("#statsBox"); if (!box) return;
