@@ -64,3 +64,11 @@
 .csm-toast{position:fixed;bottom:22px;inset-inline:0;margin-inline:auto;width:max-content;max-width:92vw;z-index:10001;padding:12px 20px;border-radius:14px;background:#111325;color:#fff;border:1px solid var(--accent-purple);box-shadow:var(--shadow-card);font-weight:600}
 .csm-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
 @media (max-width:560px){.csm-item .d{display:none}.csm-head,.csm-card{padding:18px}.csm-account-btn{max-width:none;padding:0 8px;font-size:12px}}
+
+/* interactive exercises */
+.csm-play textarea{width:100%;min-height:190px;background:#0d1020;color:#e6e8f5;border:1px solid rgba(148,163,253,.25);border-radius:12px;padding:12px 14px;font:13px/1.7 "Cascadia Code",Consolas,monospace;direction:ltr;text-align:left;resize:vertical}
+.csm-play-frame{width:100%;min-height:190px;background:#fff;border:1px solid rgba(148,163,253,.25);border-radius:12px}
+.csm-fill{white-space:pre-wrap;word-break:break-word}
+.csm-fill-in{background:#0d1020;color:#7ee787;border:1.5px dashed #7ee787;border-radius:6px;font:inherit;padding:0 5px;margin:0 2px;text-align:center;min-width:60px}
+.csm-fill-in.good{border-style:solid;border-color:#22c55e;color:#22c55e}
+.csm-fill-in:disabled{opacity:1}
