@@ -418,6 +418,8 @@ T.ar.fillTitle = "أكمل الكود الناقص"; T.ar.fillCheck = "تحقق"
 T.en.playTitle = "Try the code yourself"; T.en.playRun = "Run"; T.en.playReset = "Reset"; T.en.playOut = "Output";
 T.en.fillTitle = "Complete the missing code"; T.en.fillCheck = "Check"; T.en.fillHint = "Hint"; T.en.fillOk = "Correct! Well done"; T.en.fillBad = "Not quite, try again"; T.en.fillHintPre = "The missing word starts with";
 T.ar.statsTitle = "إحصائيات المنصة"; T.ar.stVisitors = "زيارة للمنصة"; T.ar.stToday = "زيارة اليوم"; T.ar.stUsers = "حساب مسجل"; T.ar.stWait = "جاري تحميل الأرقام...";
+T.ar.certPromoTitle = "أنهِ المسار واحصل على شهادة"; T.ar.certPromoDesc = "كل مسار ينتهي باختبار نهائي. اجتزه بنسبة 70% أو أكثر وتحصل على شهادة إتمام باسمك، جاهزة للتحميل أو الطباعة. هكذا تبدو:"; T.ar.certPromoBtn = "ابدأ مسارك الآن";
+T.en.certPromoTitle = "Finish a track, earn a certificate"; T.en.certPromoDesc = "Every track ends with a final exam. Pass it with 70% or more and get a completion certificate with your name, ready to download or print. This is how it looks:"; T.en.certPromoBtn = "Start your track now";
 T.en.statsTitle = "Platform stats"; T.en.stVisitors = "total visits"; T.en.stToday = "visits today"; T.en.stUsers = "registered accounts"; T.en.stWait = "Loading numbers...";
 T.en.vidTitle = "Watch on YouTube"; T.en.vidDesc = "Hand-picked YouTube tutorials for this track."; T.en.vidWatch = "Watch on YouTube";
 function localDate() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
@@ -484,8 +486,8 @@ function loadFonts() {
   if (!document.fonts || !document.fonts.load) return Promise.resolve();
   return Promise.all(["800 60px 'Playfair Display'", "600 30px 'Playfair Display'", "400 60px 'Great Vibes'", "800 60px Cairo", "500 30px Cairo", "500 30px Inter", "700 30px Inter"].map(function (f) { return document.fonts.load(f, "AaشHello"); })).catch(function () {});
 }
-function drawCert(cid, name, photo) {
-  var c = course(cid), ex = state.exam[cid], W = 1600, H = 1130, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+function drawCert(cid, name, photo, exOverride) {
+  var c = course(cid), ex = exOverride || state.exam[cid], W = 1600, H = 1130, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   var g = cv.getContext("2d"), SERIF = "'Playfair Display', Georgia, serif", AR = "Cairo, 'Noto Sans Arabic', Arial, sans-serif", SANS = "Inter, Arial, sans-serif", SCRIPT = "'Great Vibes', 'Brush Script MT', cursive";
   var NAVY = "#f1f3ff", GOLD = "#a855f7", GOLD2 = "#36d9f5", INK = "#aeb4d6", BLUE = "#4f8cff";
   var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#080914"); bg.addColorStop(1, "#161a3a"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
@@ -550,6 +552,17 @@ function drawCert(cid, name, photo) {
   var id = "CSM-" + cid.toUpperCase().slice(0, 4) + "-" + certHash(name + "|" + cid + "|" + ex.date);
   g.font = "500 16px " + SANS; g.fillStyle = "#8a90b8"; g.fillText("No. " + id, W - 345, 1070);
   return cv;
+}
+function renderCertPreview() {
+  var img = document.getElementById("certPreviewImg");
+  if (!img) return;
+  loadFonts().then(function () {
+    try {
+      var name = lang === "ar" ? "اسم الطالب" : "Student Name";
+      var cv = drawCert("python", name, null, { pct: 100, date: "2026-01-01" });
+      img.src = cv.toDataURL("image/png");
+    } catch (e) {}
+  });
 }
 function openCert(cid) {
   var m = $("#authModal"), saved = rd("csmate_certname", "") || (user && user.displayName) || "", photoUrl = rd("csmate_certphoto", "");
@@ -738,7 +751,7 @@ function applyStatic() {
   $("#languageToggle").textContent = lang === "ar" ? "EN" : "عربي";
   document.body.classList.toggle("light-theme", theme === "light");
   $("#themeIcon").textContent = theme === "light" ? "\uD83C\uDF19" : "\u2600\uFE0F";
-  renderAccountBtn(); renderStats();
+  renderAccountBtn(); renderStats(); renderCertPreview();
 }
 $("#languageToggle").onclick = function () { lang = lang === "ar" ? "en" : "ar"; wr(KEY.lang, lang); applyStatic(); route(); };
 $("#themeToggle").onclick = function () { theme = theme === "light" ? "dark" : "light"; wr(KEY.theme, theme); applyStatic(); };

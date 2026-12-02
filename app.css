@@ -72,3 +72,8 @@
 .csm-fill-in{background:#0d1020;color:#7ee787;border:1.5px dashed #7ee787;border-radius:6px;font:inherit;padding:0 5px;margin:0 2px;text-align:center;min-width:60px}
 .csm-fill-in.good{border-style:solid;border-color:#22c55e;color:#22c55e}
 .csm-fill-in:disabled{opacity:1}
+
+/* certificate promo */
+.cert-promo{margin-top:8px}
+.cert-promo img{width:100%;max-width:820px;display:block;margin:0 auto;border-radius:16px;border:1px solid var(--border-color);box-shadow:var(--shadow-card)}
+.cert-promo-cta{text-align:center;margin-top:22px}
